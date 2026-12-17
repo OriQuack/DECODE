@@ -121,11 +121,12 @@ terms for model outputs).
 ## Citation
 
 ```bibtex
-@article{decode,
+@article{kim2027decode,
   title   = {{DECODE}: Diagnosing Interpretability Failures in Automated Interpretation Process},
-  author  = {},
-  journal = {},
-  year    = {}
+  author  = {Kim, Dohyun and Lee, Jaeung and Hong, Donghee and Jo, Jaemin},
+  journal = {IEEE Transactions on Visualization and Computer Graphics},
+  year    = {2027},
+  note    = {To appear. Presented at IEEE PacificVis 2027}
 }
 ```
 
