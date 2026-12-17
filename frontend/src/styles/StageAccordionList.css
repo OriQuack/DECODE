@@ -1,0 +1,307 @@
+/* ============================================================================
+ * STAGE SELECTOR LIST - Notebook Tab Style + scrollable list
+ * ============================================================================
+ * Notebook-style stage tabs similar to TagStagePanel.
+ * Implements Bootstrap → Learn → Apply workflow stages.
+ * ============================================================================ */
+
+.stage-selector {
+  display: flex;
+  flex-direction: column;
+  min-height: 0; /* Allow shrinking in flex container */
+  width: 290px;
+}
+
+/* ============================================================================
+ * ROW 1: NOTEBOOK-STYLE STAGE TABS
+ * ============================================================================ */
+
+.stage-selector__tabs {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-end;
+  gap: 2px;
+  padding: 4px 0 0 0;
+  background: transparent;
+  position: relative;
+}
+
+/* Bottom border line that tabs sit on */
+.stage-selector__tabs::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: #e5e7eb;
+  z-index: 1;
+}
+
+.stage-selector__tab {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 4px;
+  background: #f1f5f9;
+  border: 1px solid #e5e7eb;
+  border-bottom: none;
+  border-radius: 6px 6px 0 0;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  -webkit-appearance: none;
+  appearance: none;
+  position: relative;
+  z-index: 2;
+}
+
+.stage-selector__tab:focus {
+  outline: none;
+  box-shadow: none;
+}
+
+.stage-selector__tab:hover:not(:disabled) {
+  background: #e2e8f0;
+}
+
+/* Active state - tab rises up and connects to content below */
+.stage-selector__tab--active {
+  background: white;
+  border-color: var(--selection-blue);
+  box-shadow: 0 -2px 6px rgba(59, 130, 246, 0.15);
+  z-index: 10;
+}
+
+/* White overlay to cover the bottom border line */
+.stage-selector__tab--active::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: white;
+  z-index: 3;
+}
+
+.stage-selector__tab--active:hover:not(:disabled) {
+  background: white;
+}
+
+.stage-selector__tab--disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  background: #f9fafb;
+}
+
+
+/* Stage Number - Underlined number */
+.stage-selector__number {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #6b7280;
+  font-size: 11px;
+  font-weight: 700;
+  flex-shrink: 0;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.stage-selector__tab--active .stage-selector__number {
+  color: var(--selection-blue);
+}
+
+.stage-selector__tab--disabled .stage-selector__number {
+  color: #9ca3af;
+}
+
+/* Stage Label */
+.stage-selector__label {
+  font-size: 13px;
+  font-weight: 500;
+  color: #6b7280;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.stage-selector__tab--active .stage-selector__label {
+  color: #1e293b;
+  font-weight: 600;
+}
+
+/* ============================================================================
+ * ROW 2: CHECKBOXES (below tabs, above cycle)
+ * ============================================================================ */
+
+.stage-selector__checkboxes {
+  display: flex;
+  align-items: center;
+  padding: 2px 8px 4px;
+  gap: 12px;
+  background-color: white;
+  border: 1px solid #e5e7eb;
+  border-top: none;
+}
+
+/* ============================================================================
+ * ROW 3: OPTIONS (context-sensitive content)
+ * ============================================================================ */
+
+.stage-selector__options {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 8px 2px;
+  background-color: white;
+  border: 1px solid #e5e7eb;
+  border-top: none;
+  border-bottom: none;
+}
+
+/* Toggle switch group - connected segmented control */
+.stage-selector__toggle-group {
+  display: flex;
+  width: 100%;
+  background: #f1f5f9;
+  border-radius: 6px;
+  padding: 2px;
+  gap: 2px;
+}
+
+/* Option Buttons (segmented toggle) */
+.stage-selector__option-btn {
+  flex: 1;
+  padding: 5px 8px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #64748b;
+  background: transparent;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+  text-align: center;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.stage-selector__option-btn:focus {
+  outline: none;
+}
+
+.stage-selector__option-btn:hover:not(:disabled):not(.stage-selector__option-btn--active) {
+  color: #374151;
+  background: rgba(255, 255, 255, 0.5);
+}
+
+.stage-selector__option-btn--active {
+  background: white;
+  color: var(--selection-blue-text);
+  font-weight: 600;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+/* Disabled active buttons (learn/apply fixed labels) keep full opacity */
+.stage-selector__option-btn--active:disabled {
+  opacity: 1;
+  cursor: default;
+}
+
+/* ============================================================================
+ * HIDE TAGGED CHECKBOX
+ * ============================================================================ */
+
+.stage-selector__checkbox-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 500;
+  color: #6b7280;
+  cursor: pointer;
+  white-space: nowrap;
+  user-select: none;
+  line-height: 1;
+}
+
+.stage-selector__checkbox-label:hover {
+  color: #374151;
+}
+
+.stage-selector__checkbox-label:hover input[type="checkbox"] {
+  border-color: #94a3b8;
+}
+
+.stage-selector__checkbox-label input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 13px;
+  height: 13px;
+  background: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 2px;
+  cursor: pointer;
+  position: relative;
+  flex-shrink: 0;
+  margin: 0;
+  vertical-align: middle;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.stage-selector__checkbox-label input[type="checkbox"]:hover {
+  border-color: #94a3b8;
+}
+
+.stage-selector__checkbox-label input[type="checkbox"]:checked {
+  background: white;
+  border-color: var(--selection-blue);
+}
+
+.stage-selector__checkbox-label--disagreement {
+  padding: 2px 6px;
+  border-left: 3px solid #f59e0b;
+  border-radius: 4px;
+  background-color: rgba(245, 158, 11, 0.1);
+}
+
+.stage-selector__checkbox-label input[type="checkbox"]:checked::after {
+  content: '';
+  position: absolute;
+  left: 3.5px;
+  top: 0.5px;
+  width: 4px;
+  height: 7px;
+  border: solid var(--selection-blue);
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+}
+
+/* ============================================================================
+ * LIST SECTION - Connected to options row
+ * ============================================================================ */
+
+.stage-selector__list {
+  flex: 1;
+  min-height: 0; /* Allow shrinking */
+  display: flex;
+  flex-direction: column;
+  width: 290px;
+}
+
+/* Override ScrollableItemList border to connect with options row */
+.stage-selector__list .scrollable-list {
+  border: 1px solid #e5e7eb;
+  border-top: none;
+  border-radius: 0 0 4px 4px;
+  flex: 1;
+  width: 290px;
+}
+
+.stage-selector__list .scrollable-list__badge-label {
+  font-size: 14px;
+}

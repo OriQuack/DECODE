@@ -1,0 +1,414 @@
+/* ============================================================================
+ * SCROLLABLE ITEM LIST - Reusable scrollable sidebar component
+ * ============================================================================
+ * Extracted from FeatureSplitPairViewer.css for reusability
+ * ============================================================================ */
+
+.scrollable-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  background-color: #ffffff;
+  overflow: hidden;
+  border: 1px solid #e5e7eb;
+  border-radius: 4px;
+  min-height: 0;  /* Allow shrinking in flex container */
+}
+
+/* ============================================================================
+ * HEADER - Count badges
+ * ============================================================================ */
+
+.scrollable-list__header {
+  display: flex;
+  align-items: center;
+  background-color: white;
+  flex-shrink: 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.scrollable-list__header--striped .scrollable-list__badge-label {
+  position: relative;
+  z-index: 1;
+  padding: 0px 6px;
+}
+
+.scrollable-list__header--striped .scrollable-list__badge-label::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  height: 80%;
+  background-color: rgba(255, 255, 255, 0.85);
+  z-index: -1;
+  border-radius: 2px;
+}
+
+.scrollable-list__badge {
+  flex: 1;
+  display: flex;
+  flex-direction: row;
+  align-items: baseline;
+  justify-content: center;
+  background-color: transparent;
+  border: none;
+  border-radius: 0;
+}
+
+.scrollable-list__badge-label {
+  /* Font styles inherited from .instruction-subheader */
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.scrollable-list__badge-count {
+  font-size: 13px;
+  font-weight: 600;
+  color: #000000;
+  font-family: 'Consolas', 'Monaco', monospace;
+}
+
+/* ============================================================================
+ * COLUMN HEADER - Sub-header with sort indicator
+ * ============================================================================ */
+
+.scrollable-list__column-header {
+  display: flex;
+  justify-content: flex-end;
+  padding: 0px 2px;
+  border-bottom: 1px solid #e5e7eb;
+  flex-shrink: 0;
+}
+
+.column-header__label {
+  font-size: 10px;
+  font-weight: 600;
+  color: #000000;
+  font-family: 'Consolas', 'Monaco', monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.scrollable-list__column-header--clickable {
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.scrollable-list__column-header--clickable:hover {
+  background-color: #f3f4f6;
+}
+
+.column-header__switch-badge {
+  font-size: 10px;
+  color: #6b7280;
+  margin-left: 4px;
+  opacity: 0.7;
+  transition: opacity 0.15s ease;
+}
+
+.scrollable-list__column-header--clickable:hover .column-header__switch-badge {
+  opacity: 1;
+  color: var(--selection-blue);
+}
+
+
+/* ============================================================================
+ * SCROLLABLE CONTAINER
+ * ============================================================================ */
+
+.scrollable-list__container {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  min-height: 0;  /* Allow shrinking in flex parent, but don't shrink based on content */
+  scrollbar-width: thin;
+  scrollbar-color: #6b7280 #e5e7eb;
+  /* Padding to prevent outline clipping on first/last items */
+  padding: 3px;
+}
+
+/* Scrollbar styles - only visible when needed */
+.scrollable-list__container::-webkit-scrollbar {
+  width: 10px;
+  -webkit-appearance: none;
+}
+
+.scrollable-list__container::-webkit-scrollbar-track {
+  background: #e5e7eb;
+  border-radius: 5px;
+  margin: 2px 0;
+}
+
+.scrollable-list__container::-webkit-scrollbar-thumb {
+  background: #6b7280;
+  border-radius: 5px;
+  border: 2px solid #e5e7eb;
+}
+
+.scrollable-list__container::-webkit-scrollbar-thumb:hover {
+  background: #374151;
+}
+
+/* ============================================================================
+ * EMPTY STATE
+ * ============================================================================ */
+
+.scrollable-list__empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  gap: 4px;
+  color: #4b5563;
+  font-size: 15px;
+}
+
+.scrollable-list__empty-subtext {
+  font-size: 12px;
+  color: #6b7280;
+  text-align: center;
+}
+
+/* ============================================================================
+ * LIST ITEMS
+ * ============================================================================ */
+
+.scrollable-list-item {
+  position: relative;
+  padding: 2px;
+  border-radius: 6px;
+  transition: background-color 0.2s ease;
+  border: 1px solid transparent;
+  display: flex;
+  align-items: stretch;
+}
+
+/* Highlighted items (e.g., same cluster) */
+.scrollable-list-item--highlighted {
+  background-color: var(--selection-blue-light);
+}
+
+/* Current/selected item - use outline to avoid layout shifts */
+.scrollable-list-item--current {
+  outline: 3px solid var(--selection-blue);
+  outline-offset: -1px;
+  border-radius: 6px;
+  background-color: white;
+  z-index: 1;
+}
+
+/* When current item is also highlighted */
+.scrollable-list-item--current.scrollable-list-item--highlighted {
+  background-color: var(--selection-blue-light);
+}
+
+/* Ensure children have no extra margins */
+.scrollable-list-item > * {
+  margin: 0;
+  vertical-align: middle;
+}
+
+/* ============================================================================
+ * FOOTER BUTTON
+ * ============================================================================ */
+
+.scrollable-list__footer-button {
+  flex-shrink: 0;
+  width: 100%;
+  padding: 6px 12px;
+  margin-top: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #6b7280;
+  background-color: white;
+  border: 1px solid #d1d5db;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.scrollable-list__footer-button:hover:not(:disabled) {
+  background-color: #f3f4f6;
+  border-color: #9ca3af;
+}
+
+.scrollable-list__footer-button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.scrollable-list__footer-button--available {
+  color: #8b5cf6;
+  border-color: #8b5cf6;
+  font-weight: 700;
+}
+
+.scrollable-list__footer-button--available:hover:not(:disabled) {
+  background-color: #f5f3ff;
+  border-color: #7c3aed;
+}
+
+/* ============================================================================
+ * ITEM WITH INLINE SCORE - For sortConfig feature
+ * ============================================================================ */
+
+.pair-item-with-score {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 4px;
+  width: 100%;
+}
+
+.pair-item-with-score .tag-badge {
+  flex: 1;
+  min-width: 0;
+}
+
+.pair-similarity-score {
+  font-size: 11px;
+  font-weight: 600;
+  font-family: 'Consolas', 'Monaco', monospace;
+  color: #6b7280;
+  flex-shrink: 0;
+  min-width: 32px;
+  text-align: right;
+}
+
+/* ============================================================================
+ * SIZE VARIANTS - Predefined sizes for different use cases
+ * ============================================================================
+ * Fixed widths, flexible heights (fill available vertical space).
+ * ============================================================================ */
+
+.scrollable-list--variant-allPairs {
+  width: 250px;
+  flex-shrink: 0;
+  height: 100%;
+  min-height: 0;
+}
+
+.scrollable-list--variant-features {
+  width: 250px;
+  flex-shrink: 0;
+  height: 100%;
+  min-height: 0;
+}
+
+.scrollable-list--variant-cause {
+  width: 250px;
+  flex-shrink: 0;
+  height: 100%;
+  min-height: 0;
+}
+
+.scrollable-list--variant-causeBrushed {
+  width: 250px;
+  flex-shrink: 0;
+  height: 100%;
+  min-height: 0;
+}
+
+/* ============================================================================
+ * SEARCH BAR - Ctrl+F search
+ * ============================================================================ */
+
+.scrollable-list__search-bar {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 6px;
+  border-bottom: 1px solid #e5e7eb;
+  background-color: #fefce8;
+  flex-shrink: 0;
+}
+
+.scrollable-list__search-input {
+  flex: 1;
+  min-width: 0;
+  padding: 2px 6px;
+  font-size: 12px;
+  font-family: 'Consolas', 'Monaco', monospace;
+  border: 1px solid #d1d5db;
+  border-radius: 3px;
+  outline: none;
+}
+
+.scrollable-list__search-input:focus {
+  border-color: var(--selection-blue);
+  box-shadow: 0 0 0 1px var(--selection-blue-light);
+}
+
+.scrollable-list__search-exact {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 700;
+  font-family: 'Consolas', 'Monaco', monospace;
+  line-height: 1;
+  border: 1px solid #d1d5db;
+  border-radius: 3px;
+  background: #fff;
+  color: #6b7280;
+  cursor: pointer;
+}
+
+.scrollable-list__search-exact:hover {
+  border-color: var(--selection-blue);
+  color: #111827;
+}
+
+.scrollable-list__search-exact--active {
+  background: var(--selection-blue);
+  border-color: var(--selection-blue);
+  color: #fff;
+}
+
+.scrollable-list__search-count {
+  font-size: 11px;
+  font-family: 'Consolas', 'Monaco', monospace;
+  color: #6b7280;
+  white-space: nowrap;
+}
+
+.scrollable-list__search-close {
+  background: none;
+  border: none;
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+  color: #6b7280;
+  padding: 0 2px;
+}
+
+.scrollable-list__search-close:hover {
+  color: #111827;
+}
+
+/* Search match highlight */
+.scrollable-list-item--search-match {
+  background-color: #fef9c3;
+}
+
+/* Currently focused search match */
+.scrollable-list-item--search-active {
+  background-color: #fde68a;
+  outline: 2px solid #f59e0b;
+  outline-offset: -1px;
+  z-index: 2;
+}
+
+/* causeBrushed empty state: add padding for wider panel */
+.scrollable-list--variant-causeBrushed .scrollable-list__empty {
+  padding: 16px;
+  text-align: center;
+}

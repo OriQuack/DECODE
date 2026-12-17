@@ -1,0 +1,336 @@
+/* ============================================================================
+ * TAG AUTOMATIC PANEL - Embedded histogram panel for automatic tagging
+ * ============================================================================
+ * Consistent styling with FeatureSplitPairViewer:
+ * - Border: 1px solid #e5e7eb (professional, subtle border)
+ * - Background: #ffffff (white background)
+ * - No border-radius (clean, consistent edges)
+ * - Parent container provides padding
+ * ============================================================================ */
+
+.tag-automatic-panel {
+  display: flex;
+  flex-direction: column;
+  background-color: #ffffff;
+  overflow: visible;
+  flex: 1;
+  transition: max-height 0.3s ease;
+}
+
+.tag-automatic-panel--minimized {
+  max-height: 60px;
+}
+
+.tag-automatic-panel--empty {
+  /* No max-height constraint - allow content to fill available space */
+  overflow: hidden;
+  border: 2px dashed #d1d5db;
+  border-radius: 4px;
+}
+
+/* ============================================================================
+ * HEADER
+ * ============================================================================
+ * Matches FeatureSplitPairViewer header style:
+ * - Minimal padding: 2px 8px
+ * - White background
+ * - Subtle border: 1px solid #e5e7eb
+ * ============================================================================ */
+
+.tag-panel__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 2px 8px;
+  background-color: white;
+  border-bottom: 1px solid #e5e7eb;
+  flex-shrink: 0;
+}
+
+.tag-panel__title {
+  font-size: 22px;
+  font-weight: 500;
+  color: #374151;
+  margin: 0;
+}
+
+.tag-panel__minimize-button {
+  padding: 4px 12px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #6b7280;
+  background-color: white;
+  border: 1px solid #d1d5db;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.tag-panel__minimize-button:hover {
+  background-color: #f3f4f6;
+  border-color: #9ca3af;
+}
+
+/* ============================================================================
+ * CONTENT - Vertical layout (lists removed, managed by parent FeatureSplitView)
+ * ============================================================================ */
+
+.tag-panel__content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  overflow: visible;  /* Allow y-axis label to overflow into left panel space */
+  min-height: 0;
+}
+
+.tag-panel__histogram-container {
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  max-height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: visible;
+  position: relative;
+  transition: opacity 0.2s ease;
+}
+
+/* Dimmed state when loading new data */
+.tag-panel__histogram-container--loading .tag-panel__svg {
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+/* Loading overlay - centered on top of dimmed histogram */
+.tag-panel__loading-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background-color: rgba(255, 255, 255, 0.5);
+  z-index: 10;
+  color: #6b7280;
+  font-size: 13px;
+}
+
+.tag-panel__loading-overlay .spinner {
+  width: 24px;
+  height: 24px;
+  border-width: 2px;
+}
+
+.tag-panel__svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* ============================================================================
+ * LOADING STATE
+ * ============================================================================ */
+
+.tag-panel__loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 40px;
+  color: #6b7280;
+}
+
+.spinner {
+  width: 32px;
+  height: 32px;
+  border: 3px solid #e5e7eb;
+  border-top-color: #8b5cf6;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ============================================================================
+ * ERROR STATE
+ * ============================================================================ */
+
+.tag-panel__error {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+  color: #ef4444;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/* ============================================================================
+ * EMPTY STATE
+ * ============================================================================ */
+
+.tag-panel__empty-message {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  color: #000;
+  text-align: center;
+  gap: 24px;
+  flex: 1;
+}
+
+.tag-panel__main-instruction {
+  font-size: 16px;
+  line-height: 1.6;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  justify-content: center;
+  color: #000;
+}
+
+.tag-panel__sub-description {
+  font-size: 14px;
+  color: #000;
+  line-height: 1.5;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  justify-content: center;
+  font-weight: 500;
+}
+
+.tag-panel__tag-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0px 6px;
+  border-radius: 3px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #000;
+  white-space: nowrap;
+}
+
+.tag-panel__count-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0px 5px;
+  border-radius: 3px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #000;
+  white-space: nowrap;
+}
+
+.tag-panel__progress-row {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+}
+
+.tag-panel__progress-item {
+  padding: 6px 12px;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #000;
+}
+
+.tag-panel__stage-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #ffffff;
+  background-color: var(--selection-blue);
+  border-radius: 50%;
+  margin-right: 0;
+  flex-shrink: 0;
+  vertical-align: middle;
+}
+
+/* ============================================================================
+ * COLD-START SUGGESTIONS
+ * ============================================================================ */
+
+.tag-panel__suggestions {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid #e0e0e0;
+}
+
+.tag-panel__suggestions-header {
+  font-size: 13px;
+  color: #666;
+  margin-bottom: 8px;
+}
+
+.tag-panel__suggestions-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+/* Note: .tag-panel__suggestion-item styles are now inline in the component
+   to match the Indicators.tsx TagBadge styling pattern */
+
+.tag-panel__suggestions-hint {
+  font-size: 11px;
+  color: #888;
+  font-style: italic;
+}
+
+.tag-panel__suggestions-loading {
+  font-size: 12px;
+  color: #666;
+  margin-top: 8px;
+}
+
+.tag-panel__suggestions-error {
+  font-size: 12px;
+  color: #d32f2f;
+  margin-top: 8px;
+}
+
+/* ============================================================================
+ * SCROLLBAR STYLING
+ * ============================================================================ */
+
+.tag-panel__content::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+
+.tag-panel__content::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 4px;
+}
+
+.tag-panel__content::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 4px;
+}
+
+.tag-panel__content::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
+

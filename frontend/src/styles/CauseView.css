@@ -1,0 +1,269 @@
+/* ============================================================================
+ * CAUSE VIEW - Root cause analysis workflow (Stage 3)
+ * ============================================================================
+ * Layout (two-row, 50/50 split):
+ *   Header (full width at top)
+ *   Body:
+ *     Main column:
+ *       Content (two rows):
+ *         Top Row (50%): StageAccordionList (240px) | Right Panel (activation, metrics+explanation, controls)
+ *         Bottom Row (50%): UMAP (1/3) | Histogram (1/3) | Batch Tagging (1/3)
+ *     Next Stage column (right edge)
+ * ============================================================================ */
+
+.cause-view {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  overflow: visible;
+  background-color: #ffffff;
+  gap: 0;
+  padding-bottom: 8px;
+}
+
+/* ============================================================================
+ * LOADING STATE - Shown while SVM classifier is training
+ * Uses shared .spinner class from DecisionMarginHistogram.css
+ * ============================================================================ */
+
+.cause-view--loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+}
+
+.cause-view__loading-overlay {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  color: var(--text-secondary);
+}
+
+/* ============================================================================
+ * HEADER - Uses shared .view-header, .view-title, .view-description from base.css
+ * ============================================================================ */
+
+/* ============================================================================
+ * BODY - Content area (SelectionPanel moved to App level)
+ * ============================================================================ */
+
+.cause-view__body {
+  display: flex;
+  flex-direction: row;
+  flex: 1;
+  min-height: 0;
+  gap: 0;
+}
+
+/* ============================================================================
+ * MAIN WRAPPER - Content (matches QualityView layout)
+ * ============================================================================ */
+
+.cause-view__main {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+
+/* ============================================================================
+ * CONTENT AREA - Main content column
+ * ============================================================================ */
+
+.cause-view__content {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  gap: 4px;
+  overflow: visible;
+}
+
+/* Batch tagging loading overlay - persists until SVM classification completes */
+.cause-view__batch-flash-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(255, 255, 255, 0.5);
+  z-index: 10;
+  pointer-events: none;
+}
+
+/* ============================================================================
+ * TWO-ROW LAYOUT - 50/50 split (matches QualityView pattern)
+ * ============================================================================ */
+
+/* Top row - list + detail panel (5/9 of available height) */
+.cause-view__row-top {
+  display: flex;
+  flex-direction: row;
+  min-height: 0;
+  gap: 4px;
+  overflow: hidden;
+  flex-shrink: 0;
+  flex: 5 0 100px;
+}
+
+
+/* StageAccordionList - fixed width */
+.cause-view__row-top > .stage-accordion {
+  width: 250px;
+  flex-shrink: 0;
+}
+
+/* Top-right: Detail panel - fills remaining space */
+.cause-view__top-right-panel {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  gap: 4px;
+  padding: 4px;
+  background-color: #ffffff;
+}
+
+/* Loading overlay during SVM retraining */
+.cause-view__detail-loading-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(255, 255, 255, 0.5);
+  z-index: 10;
+}
+
+/* Panel legend - right-aligned legend above each activation panel */
+.cause-view__panel-legend {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  flex-shrink: 0;
+  margin: 0;
+}
+
+.cause-view__activation-panel + .cause-view__panel-legend {
+  margin-top: -4px;
+  margin-bottom: -4px;
+}
+
+/* Activation panel - each syntax/context panel */
+.cause-view__activation-panel {
+  height: 172px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  background-color: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 4px;
+  padding: 6px;
+  overflow: hidden;
+}
+
+
+/* Consensus row header - subheader + metrics legend */
+.cause-view__consensus-row-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Consensus section container */
+.cause-view__consensus-with-metrics {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+}
+
+/* Let consensus section fill available height in CauseView (override 90px max-height from ConsensusSection.css) */
+.cause-view__consensus-with-metrics .consensus-section {
+  flex: 1;
+  min-height: 0;
+  align-items: stretch;
+}
+
+.cause-view__consensus-with-metrics .consensus-section__items {
+  max-height: none;
+}
+
+/* Bottom row now uses ThresholdTaggingPanel which handles its own layout */
+
+.cause-view__placeholder {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  background: var(--background-secondary, #f9fafb);
+  border: 1px dashed var(--border-color, #e5e7eb);
+  border-radius: 4px;
+}
+
+.cause-view__placeholder-text {
+  color: #4b5563;
+  font-size: 15px;
+}
+
+
+/* Header row */
+.cause-view__header-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+  background-color: transparent;
+  border: none;
+}
+
+.cause-view__activation-examples {
+  overflow-y: auto;
+  overflow-x: hidden;
+  flex: 1;
+  min-height: 0;
+}
+
+.cause-view__activation-examples::-webkit-scrollbar {
+  width: 8px;
+}
+
+.cause-view__activation-examples::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 4px;
+}
+
+.cause-view__activation-examples::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 4px;
+}
+
+.cause-view__activation-examples::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
+
+.cause-view__loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  color: #9ca3af;
+  font-style: italic;
+  height: 72px;
+}
+
+/* ============================================================================
+ * EXPLANATION ROW - Left metrics (no border) + Right explanation (bordered)
+ * ============================================================================ */
+
+/* Floating controls layout uses .floating-controls from base.css */
+

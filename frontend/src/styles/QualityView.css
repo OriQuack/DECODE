@@ -1,0 +1,329 @@
+/* ============================================================================
+ * QUALITY VIEW - Organized layout for quality assessment workflow (Stage 2)
+ * ============================================================================
+ * Layout:
+ *   Header (full width at top)
+ *   Body: [Main column | Next Stage column]
+ *     Main column:
+ *       Content area (2 rows):
+ *         Row 1 (top 50%): StageAccordionList + right panel
+ *         Row 2 (bottom 50%): ThresholdTaggingPanel
+ *     Next Stage column: spans full height
+ *   Note: SelectionPanel is rendered at App level (left column alongside Sankey)
+ * ============================================================================ */
+
+.quality-view {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  overflow: visible;
+  background-color: #ffffff;
+  gap: 0;
+  padding-bottom: 8px;
+}
+
+/* ============================================================================
+ * HEADER - Uses shared .view-header, .view-title, .view-description from base.css
+ * ============================================================================ */
+
+/* ============================================================================
+ * BODY - Content area (SelectionPanel moved to App level)
+ * ============================================================================ */
+
+.quality-view__body {
+  display: flex;
+  flex-direction: row;
+  flex: 1;
+  min-height: 0;
+  gap: 0;
+}
+
+/* ============================================================================
+ * MAIN COLUMN - Content (left of next-stage-column)
+ * ============================================================================ */
+
+.quality-view__main {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+}
+
+/* ============================================================================
+ * CONTENT AREA - 2 rows
+ * ============================================================================ */
+
+.quality-view__content {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  gap: 4px;
+  overflow: visible;
+}
+
+/* ============================================================================
+ * TOP ROW - Placeholder panel
+ * ============================================================================ */
+
+.quality-view__row-top {
+  display: flex;
+  flex-direction: row;
+  min-height: 0;
+  gap: 4px;
+  overflow: hidden;
+  flex-shrink: 0;
+  flex: 5;
+}
+
+/* StageAccordionList - fixed width */
+.quality-view__row-top > .stage-accordion {
+  width: 250px;
+  flex-shrink: 0;
+}
+
+/* Right panel - layout */
+.quality-view__right-panel {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  gap: 4px;
+  padding: 4px;
+  background-color: #ffffff;
+}
+
+/* Consensus section grows to fill space freed by fixed-height explanation row */
+.quality-view__right-panel .consensus-section {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.quality-view__placeholder-text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  color: #4b5563;
+  font-size: 15px;
+  text-align: center;
+  margin: auto;
+}
+
+
+/* ============================================================================
+ * HEADER - Feature ID and Legend (matches .pair-viewer__header)
+ * ============================================================================ */
+
+.quality-view__header-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+  background-color: transparent;
+  border: none;
+}
+
+/* Note: Feature ID uses .panel-header__id from FeatureSplitPairViewer.css */
+
+/* Legend uses unified .legend-group, .legend-separator from base.css */
+
+/* ============================================================================
+ * ACTIVATION SECTION - Matches .activation-panel styling
+ * ============================================================================ */
+
+.quality-view__activation-section {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  background-color: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 4px;
+  padding: 6px;
+  overflow: hidden;
+  flex-shrink: 0;
+  height: 172px;
+}
+
+.quality-view__activation-examples {
+  overflow-y: auto;
+  overflow-x: hidden;
+  flex: 1;
+  min-height: 0;
+}
+
+/* Scrollbar for activating examples - matches FeatureSplitPairViewer */
+.quality-view__activation-examples::-webkit-scrollbar {
+  width: 8px;
+}
+
+.quality-view__activation-examples::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 4px;
+}
+
+.quality-view__activation-examples::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 4px;
+}
+
+.quality-view__activation-examples::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
+
+.quality-view__loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  color: #9ca3af;
+  font-style: italic;
+  height: 72px;
+}
+
+/* ============================================================================
+ * CONSENSUS HEADER - Subheader with count and legend
+ * ============================================================================ */
+
+.quality-view__consensus-header {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0;
+  flex-shrink: 0;
+}
+
+
+/* ============================================================================
+ * EXPLANATION HEADER - Subheaders and legend outside container
+ * ============================================================================ */
+
+.quality-view__explanation-header {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0;
+  flex-shrink: 0;
+}
+
+
+/* ============================================================================
+ * EXPLANATION ROW - Left placeholder + Explanations
+ * ============================================================================ */
+
+.quality-view__explanation-row {
+  display: flex;
+  flex-direction: row;
+  gap: 0;
+  flex-shrink: 0;
+  height: 90px;  /* Fixed height: fits 3 explainer rows at ~28px each */
+  background-color: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 4px;
+  padding: 3px;
+  position: relative;
+}
+
+/* ============================================================================
+ * EXPLANATION SECTION - All 3 LLM Explainers (matches .activation-panel)
+ * ============================================================================ */
+
+.quality-view__explanation-section {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  overflow-y: auto;
+  flex: 1;
+  padding-left: 3px;
+}
+
+/* Content wrapper for explainer blocks */
+.quality-view__explanation-content {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+  min-height: 0;
+}
+
+/* Scrollbar for explanation section */
+.quality-view__explanation-section::-webkit-scrollbar {
+  width: 8px;
+}
+
+.quality-view__explanation-section::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 4px;
+}
+
+.quality-view__explanation-section::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 4px;
+}
+
+.quality-view__explanation-section::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
+
+.quality-view__explainer-block {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 6px;
+  padding: 2px;
+}
+
+.quality-view__explainer-name {
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
+  background-color: var(--badge-background);
+  color: var(--badge-text);
+  padding: 2px 6px;
+  border-radius: 4px;
+  min-width: 65px;
+  text-align: center;
+  transition: background-color 0.05s ease;
+}
+
+.quality-view__explainer-text {
+  font-size: 14px;
+  line-height: 1.4;
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  position: relative;
+}
+
+.quality-view__no-explanation {
+  color: #9ca3af;
+  font-size: 12px;
+  font-style: italic;
+}
+
+.quality-view__explainer-name--highlighted {
+  outline: 2px solid var(--selection-blue);
+  outline-offset: -1px;
+}
+
+/* Phrase highlight for consensus pill hover */
+.quality-view__phrase-highlight {
+  background-color: rgba(59, 130, 246, 0.15); /* Uses --selection-blue with alpha */
+  border-radius: 2px;
+  padding: 0;
+  color: inherit;
+}
+
+/* Floating controls layout uses .floating-controls from base.css */

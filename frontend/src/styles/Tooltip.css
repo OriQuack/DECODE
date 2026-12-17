@@ -1,0 +1,167 @@
+/* ============================================================================
+ * TOOLTIP - Reusable tooltip component styles
+ * ============================================================================
+ * Based on CauseMarginHistogram tooltip styling for consistency across the app.
+ * ============================================================================ */
+
+.tooltip {
+  position: fixed;
+  z-index: 10000;
+  background: white;
+  border: 1px solid var(--border-color, #e5e7eb);
+  border-radius: 4px;
+  padding: 8px 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  pointer-events: none;
+  font-size: 13px;
+  min-width: 140px;
+  max-width: 200px;
+}
+
+/* Speech bubble arrow pointing to mouse position */
+.tooltip__arrow {
+  position: absolute;
+  left: -6px;
+  top: 12px;
+  transform: translateY(-50%);
+  width: 0;
+  height: 0;
+  border-top: 6px solid transparent;
+  border-bottom: 6px solid transparent;
+  border-right: 6px solid white;
+  filter: drop-shadow(-1px 0 0 var(--border-color, #e5e7eb));
+}
+
+.tooltip__header {
+  font-weight: 600;
+  color: var(--text-primary, #1f2937);
+  margin-bottom: 4px;
+  font-family: monospace;
+}
+
+.tooltip__summary {
+  color: var(--text-primary, #1f2937);
+  margin-bottom: 6px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--border-color, #e5e7eb);
+}
+
+.tooltip__summary--no-separator {
+  border-bottom: none;
+  padding-bottom: 0;
+  margin-bottom: 0;
+}
+
+.tooltip__row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 2px;
+  color: var(--text-primary, #1f2937);
+}
+
+.tooltip__swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+/* Striped swatch - diagonal stripes for auto/predicted items */
+.tooltip__swatch--striped {
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--unsure-gray, #e0e0e0),
+    var(--unsure-gray, #e0e0e0) 2px,
+    var(--swatch-color) 2px,
+    var(--swatch-color) 4px
+  );
+  border: 1px solid var(--swatch-color);
+}
+
+/* Transition row - for showing category transitions with arrow */
+
+/* ============================================================================
+ * DATA-TOOLTIP — Hover tooltips for static UI elements (rendered by DataTooltipLayer)
+ * ============================================================================
+ * Usage: <button data-tooltip="Description text">Label</button>
+ * ============================================================================ */
+
+[data-tooltip],
+[data-tooltip-html],
+[data-tooltip-title] {
+  cursor: help;
+}
+
+/* Tag buttons are clickable — override cursor: help */
+.selection__button[data-tooltip-html] {
+  cursor: pointer;
+}
+
+.data-tooltip-layer .tooltip {
+  max-width: 340px;
+  min-width: unset;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.4;
+  color: var(--text-primary, #1f2937);
+  border-radius: 8px;
+}
+
+.data-tooltip-layer .tooltip__header {
+  font-weight: 600;
+  font-size: 15px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--border-color, #e5e7eb);
+  margin-bottom: 4px;
+}
+
+/* ============================================================================
+ * TAG TOOLTIP — Structured 3-line tooltip for tag buttons
+ * Line 1: Verdict (positive/negative/neutral) with colored dot
+ * Line 2: Flow (terminal / continues to next stage)
+ * Line 3: Description
+ * ============================================================================ */
+
+.tag-tooltip {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.tag-tooltip__verdict {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.tag-tooltip__verdict--positive { color: #15803d; }
+.tag-tooltip__verdict--negative { color: #b91c1c; }
+.tag-tooltip__verdict--neutral { color: #6b7280; }
+
+.tag-tooltip__flow {
+  font-size: 14px;
+  font-weight: 400;
+  color: #6b7280;
+  font-style: italic;
+}
+
+.tag-tooltip__desc {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-primary, #1f2937);
+  border-top: 1px solid #e5e7eb;
+  padding-top: 3px;
+  margin-top: 1px;
+}
+
+.tag-tooltip__example {
+  font-size: 13px;
+  font-weight: 500;
+  color: #6b7280;
+  font-style: italic;
+}

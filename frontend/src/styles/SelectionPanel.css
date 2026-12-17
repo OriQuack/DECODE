@@ -1,0 +1,589 @@
+/* ============================================================================
+   TABLE SELECTION PANEL - Unified header with selection state bar
+   Combines table info, action buttons, and 4-category selection visualization
+   Color values defined in: frontend/src/lib/constants.ts -> SELECTION_CATEGORY_COLORS
+   ============================================================================ */
+
+/* ============================================================================
+   SIMPLE SELECTION BAR - Compact bar for Tag Automatic Popover
+   ============================================================================ */
+
+.simple-selection-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+}
+
+.simple-selection-bar__bar {
+  display: flex;
+  width: 100%;
+  height: 24px;
+  border-radius: 4px;
+  overflow: hidden;
+  border: 1px solid #e5e7eb;
+}
+
+.simple-selection-bar__segment {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  transition: opacity 0.2s ease;
+}
+
+.simple-selection-bar__segment:hover {
+  opacity: 0.85;
+}
+
+.simple-selection-bar__label {
+  font-size: 10px;
+  font-weight: 600;
+  color: #ffffff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+  pointer-events: none;
+}
+
+.simple-selection-bar__legend {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.simple-selection-bar__legend-item {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  color: #6b7280;
+}
+
+.simple-selection-bar__legend-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.simple-selection-bar__empty {
+  text-align: center;
+  padding: 8px;
+  font-size: 11px;
+  color: var(--unsure-gray);
+  font-style: italic;
+}
+
+.table-selection-panel {
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+  padding: 12px 8px;
+  flex: 1;
+  min-height: 0;
+  overflow: visible;
+}
+
+/* ============================================================================
+   HEADER - Tag name, instruction, and Sankey threshold
+   ============================================================================ */
+
+.table-selection-panel__header {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 0;
+  background: white;
+  border-bottom: 1px solid #e5e7eb;
+  padding-bottom: 8px;
+}
+
+.table-selection-panel__header-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.table-selection-panel__title {
+  font-size: 12px;
+  font-weight: 600;
+  color: #374151;
+  margin: 0;
+  line-height: 1.4;
+}
+
+.table-selection-panel__instruction {
+  font-size: 10px;
+  font-weight: 400;
+  color: var(--unsure-gray);
+  margin: 0;
+  line-height: 1.3;
+}
+
+.table-selection-panel__threshold {
+  font-size: 10px;
+  color: #6b7280;
+  font-style: italic;
+  line-height: 1.3;
+}
+
+/* ============================================================================
+   ACTIONS COLUMN - All buttons stacked vertically
+   ============================================================================ */
+
+.table-selection-panel__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1; /* Expand to fill available height */
+  min-height: 0; /* Allow flex children to shrink */
+}
+
+/* Left Actions Container - Vertical Stack */
+.table-selection-panel__left-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+}
+
+/* Right Actions Container - Vertical Stack */
+.table-selection-panel__right-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+}
+
+/* ============================================================================
+   BUTTONS - Sort, Tag, Done, Clear
+   ============================================================================ */
+
+.table-selection-panel__button-wrapper {
+  position: relative;
+  display: inline-block;
+}
+
+.table-selection-panel__button {
+  width: 100%;
+  height: 32px;
+  padding: 0 12px;
+  font-size: 11px;
+  font-weight: 500;
+  border: 1px solid #d1d5db;
+  border-radius: 4px;
+  background: white;
+  color: #374151;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: normal;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  text-align: center;
+}
+
+.table-selection-panel__button:hover:not(:disabled) {
+  background: #f9fafb;
+  border-color: var(--unsure-gray);
+}
+
+.table-selection-panel__button:active:not(:disabled) {
+  background: #f3f4f6;
+}
+
+.table-selection-panel__button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Available state - Highlight when action is ready */
+.table-selection-panel__button--available {
+  background: var(--selection-blue-lighter);
+  border-color: var(--selection-blue-muted);
+  color: var(--selection-blue-text);
+}
+
+.table-selection-panel__button--available:hover {
+  background: var(--selection-blue-light);
+  border-color: var(--selection-blue-mid);
+}
+
+/* Done Button - Primary style */
+.table-selection-panel__button--done {
+  background: var(--selection-blue);
+  color: white;
+  border-color: var(--selection-blue);
+}
+
+.table-selection-panel__button--done:hover:not(:disabled) {
+  background: var(--selection-blue-hover);
+  border-color: var(--selection-blue-hover);
+}
+
+.table-selection-panel__button--done:disabled {
+  background: var(--selection-blue-muted);
+  border-color: var(--selection-blue-muted);
+}
+
+/* Clear Button - Danger style */
+.table-selection-panel__button--clear {
+  background: #fef2f2;
+  color: #dc2626;
+  border-color: #fecaca;
+}
+
+.table-selection-panel__button--clear:hover {
+  background: #fee2e2;
+  border-color: #fca5a5;
+}
+
+/* Go Back to Histogram Button */
+.table-selection-panel__button--histogram {
+  background: var(--selection-blue);
+  color: white;
+  border-color: var(--selection-blue);
+  font-weight: 600;
+}
+
+.table-selection-panel__button--histogram:hover:not(:disabled) {
+  background: var(--selection-blue-hover);
+  border-color: var(--selection-blue-hover);
+}
+
+/* Highlighted state - continuous pulsing animation */
+.table-selection-panel__button--highlighted {
+  animation: pulse-highlight 1.5s ease-in-out infinite;
+  box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.7);
+}
+
+@keyframes pulse-highlight {
+  0% {
+    box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.7);
+    transform: scale(1);
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgba(59, 130, 246, 0);
+    transform: scale(1.02);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(59, 130, 246, 0);
+    transform: scale(1);
+  }
+}
+
+/* Mini Spinner for Loading State */
+.spinner-mini {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border: 2px solid #e5e7eb;
+  border-top: 2px solid var(--selection-blue);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-right: 6px;
+  vertical-align: middle;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* ============================================================================
+   TOOLTIPS - Requirements display for Sort/Tag buttons (Right-side positioning)
+   ============================================================================ */
+
+.table-selection-panel__tooltip {
+  position: absolute;
+  left: 100%;
+  top: 50%;
+  transform: translateY(-50%);
+  margin-left: 8px;
+  padding: 8px 12px;
+  background: #ffffff;
+  color: #374151;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font-size: 11px;
+  white-space: nowrap;
+  z-index: 1000;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  pointer-events: none;
+  box-sizing: border-box;
+  text-align: left;
+  min-width: 180px;
+}
+
+.table-selection-panel__tooltip::before {
+  content: '';
+  position: absolute;
+  right: 100%;
+  top: 50%;
+  transform: translateY(-50%);
+  border: 5px solid transparent;
+  border-right-color: #d1d5db;
+}
+
+.table-selection-panel__tooltip::after {
+  content: '';
+  position: absolute;
+  right: 100%;
+  top: 50%;
+  transform: translateY(-50%);
+  border: 4px solid transparent;
+  border-right-color: #ffffff;
+  margin-right: -1px;
+}
+
+.table-selection-panel__tooltip-line--met {
+  color: #10b981;
+  margin: 2px 0;
+}
+
+.table-selection-panel__tooltip-line--unmet {
+  color: #ef4444;
+  margin: 2px 0;
+}
+
+.table-selection-panel__tooltip-icon {
+  margin-right: 6px;
+  font-weight: bold;
+}
+
+/* ============================================================================
+   CATEGORY DROPDOWN (for cause table Sort by Similarity)
+   ============================================================================ */
+
+/* Override pointer-events for dropdown to allow clicks */
+.table-selection-panel__category-dropdown {
+  pointer-events: auto;
+}
+
+.table-selection-panel__tooltip-header {
+  font-weight: 600;
+  color: #111827;
+  margin-bottom: 6px;
+  font-size: 11px;
+}
+
+.table-selection-panel__category-option {
+  display: block;
+  width: 100%;
+  padding: 6px 8px;
+  margin: 2px 0;
+  font-size: 11px;
+  font-weight: 500;
+  text-align: left;
+  background: white;
+  color: #374151;
+  border: 1px solid #e5e7eb;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.table-selection-panel__category-option:hover {
+  background: #f3f4f6;
+  border-color: #d1d5db;
+  color: #111827;
+}
+
+.table-selection-panel__category-option:active {
+  background: #e5e7eb;
+}
+
+/* ============================================================================
+   SELECTION STATE BAR CONTAINER - Horizontal Layout (bar + commit history)
+   ============================================================================ */
+
+.table-selection-panel__bar-container {
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  gap: 12px; /* Increased gap between bar and history */
+  width: 100%;
+  flex: 1; /* Grow to fill available space */
+  min-height: 200px; /* Minimum height for vertical bar */
+  margin-left: 90px;
+}
+
+/* ============================================================================
+   RESPONSIVE ADJUSTMENTS
+   ============================================================================ */
+
+@media (max-width: 768px) {
+  .table-selection-panel__actions {
+    flex-wrap: wrap;
+  }
+
+  .table-selection-panel__bar-container {
+    order: 3;
+    width: 100%;
+  }
+
+  .table-selection-panel__legend {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+}
+
+/* ============================================================================
+   COMMIT HISTORY CIRCLES - Navigate between tagging state snapshots
+   ============================================================================ */
+
+.commit-history {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 3px;
+  min-width: 28px;
+}
+
+/* All stages use same top margin */
+.commit-history--stage1,
+.commit-history--stage2,
+.commit-history--stage3 {
+  margin-top: 0px;
+}
+
+.commit-history__label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #64748b;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  writing-mode: vertical-lr;
+  text-orientation: mixed;
+}
+
+.commit-history__circles {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  padding-top: 4px;
+}
+
+.commit-history__circle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  padding: 0;
+  background: transparent;
+  width: 22px;
+  height: 22px;
+  border: 1.5px solid #d1d5db;
+}
+
+/* Active/current commit - blue border only, not filled */
+.commit-history__circle--active {
+  border: 2px solid var(--selection-blue);
+}
+
+.commit-history__circle--active .commit-history__circle-number {
+  color: var(--selection-blue);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* Past commits - subtle border, not filled */
+.commit-history__circle--past {
+  border: 1.5px solid #d1d5db;
+}
+
+.commit-history__circle--past .commit-history__circle-number {
+  color: #9ca3af;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.commit-history__circle--past:hover {
+  transform: scale(1.1);
+  border-color: #9ca3af;
+}
+
+.commit-history__circle--past:hover .commit-history__circle-number {
+  color: #6b7280;
+}
+
+.commit-history__circle--active:hover {
+  transform: scale(1.05);
+}
+
+/* Circle number text */
+.commit-history__circle-number {
+  line-height: 1;
+  pointer-events: none;
+}
+
+/* ============================================================================
+   COMMIT HOVER TOOLTIP - Shows mini vertical bar and counts on commit circle hover
+   ============================================================================ */
+
+.commit-hover-tooltip {
+  background: white;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  padding: 10px 14px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  pointer-events: none;
+}
+
+.commit-hover-tooltip__content {
+  display: flex;
+  flex-direction: row;
+  gap: 12px;
+  align-items: stretch;
+}
+
+/* Vertical bar */
+.commit-hover-tooltip__bar {
+  display: flex;
+  flex-direction: column;
+  width: 16px;
+  height: 80px;
+  overflow: hidden;
+  border: 1px solid #e5e7eb;
+  flex-shrink: 0;
+}
+
+.commit-hover-tooltip__bar-segment {
+  width: 100%;
+  transition: height 0.2s ease;
+}
+
+/* Text counts */
+.commit-hover-tooltip__counts {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+}
+
+.commit-hover-tooltip__count {
+  font-size: 11px;
+  font-weight: 500;
+  color: #374151;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.commit-hover-tooltip__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+/* Bar animations moved to SelectionStateBar.css */

@@ -1,0 +1,49 @@
+.overview-summary {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-width: 220px;
+  background-color: #ffffff;
+}
+
+.overview-summary__content {
+  flex: 1;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.overview-summary__stage {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  background: #f9fafb;
+  border-radius: 6px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.overview-summary__tags {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.overview-summary__tag {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.overview-summary__tag-counts {
+  display: flex;
+  gap: 12px;
+}
+
+.overview-summary__count {
+  font-size: 13px;
+  color: #374151;
+  font-variant-numeric: tabular-nums;
+}

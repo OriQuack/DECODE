@@ -1,0 +1,89 @@
+/* ============================================================================
+ * FEATURE SPLIT VIEW - Organized layout for feature splitting workflow
+ * ============================================================================
+ * Layout:
+ *   Header (full width at top)
+ *   Body: [Main column | Next Stage column]
+ *     Main column:
+ *       Content area (2 rows):
+ *         Row 1 (top 50%): [StageAccordionList][FeatureSplitPairViewer]
+ *         Row 2 (bottom 50%): [Coherent Separation list][Histogram][Incoherent Splitting list]
+ *     Next Stage column: spans full height
+ *   Note: SelectionPanel is rendered at App level (left column alongside Sankey)
+ * ============================================================================ */
+
+.feature-split-view {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  overflow: visible;
+  background-color: #ffffff;
+  gap: 0;
+  padding-bottom: 8px;
+}
+
+/* ============================================================================
+ * HEADER - Uses shared .view-header, .view-title, .view-description from base.css
+ * ============================================================================ */
+
+/* ============================================================================
+ * BODY - Content area (SelectionPanel moved to App level)
+ * ============================================================================ */
+
+.feature-split-view__body {
+  display: flex;
+  flex-direction: row;
+  flex: 1;
+  min-height: 0;
+  gap: 0;
+}
+
+/* ============================================================================
+ * MAIN COLUMN - Content (left of next-stage-column)
+ * ============================================================================ */
+
+.feature-split-view__main {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+}
+
+/* ============================================================================
+ * CONTENT AREA - 2 rows
+ * ============================================================================ */
+
+.feature-split-view__content {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  gap: 4px;
+  overflow: visible;
+}
+
+/* ============================================================================
+ * TOP ROW - Pair list + FeatureSplitPairViewer
+ * ============================================================================ */
+
+.feature-split-view__row-top {
+  display: flex;
+  flex-direction: row;
+  min-height: 0;
+  gap: 4px;
+  overflow: hidden;
+  flex-shrink: 0;
+  flex: 5;
+}
+
+/* StageAccordionList - fixed width */
+.feature-split-view__row-top > .stage-accordion {
+  width: 250px;
+  flex-shrink: 0;
+}
+
+/* Note: Bottom row styles are now in ThresholdTaggingPanel.css */

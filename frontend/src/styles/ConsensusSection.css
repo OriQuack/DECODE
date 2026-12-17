@@ -1,0 +1,273 @@
+/* ============================================================================
+ * CONSENSUS SECTION - Displays clustered explanation phrases as pills
+ * ============================================================================ */
+/* Note: Header is rendered by parent components (QualityView, CauseView)
+   using .subheader styles from base.css */
+
+.consensus-section {
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  border: 1px solid #e5e7eb;
+  border-radius: 4px;
+  padding: 2px;
+  gap: 0;
+}
+
+/* Single-column mode (no outliers) - bigger pills for Stage 2 */
+.consensus-section--single {
+  flex-direction: column;
+  gap: 2px;
+}
+
+.consensus-section--single .consensus-section__items {
+  gap: 4px 6px;
+  padding-left: 6px;
+}
+
+.consensus-section--single .consensus-item__pill {
+  font-size: 14px;
+  padding: 1px 0;
+}
+
+.consensus-section--single .consensus-item__phrase {
+  padding: 0 8px;
+}
+
+.consensus-section--single .consensus-item__expanded-content {
+  gap: 4px;
+  padding: 5px;
+}
+
+.consensus-section--single .consensus-tooltip__phrase {
+  padding: 1px 8px;
+  font-size: 14px;
+}
+
+.consensus-section__column {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0px;
+  padding: 0 2px;
+}
+
+.consensus-section__header {
+  display: flex;
+  align-items: baseline;
+  padding-left: 6px;
+  padding-top: 0;
+}
+
+.consensus-section__column--outlier {
+  border-left: 1px solid #e5e7eb;
+}
+
+.consensus-section__criteria {
+  font-size: 12px;
+  font-weight: 500;
+  color: #6b7280;
+  margin-left: auto;
+  padding-right: 4px;
+}
+
+
+.consensus-section__items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 4px;
+  flex: 1;
+  min-width: 0;
+  overflow-y: auto;
+  padding: 1px;
+  align-content: flex-start;
+}
+
+/* Wider gap between expanded huge pills in the clusters column */
+.consensus-section__column:not(.consensus-section__column--outlier) > .consensus-section__items {
+  gap: 2px 4px;
+}
+
+/* Custom scrollbar for items container */
+.consensus-section__items::-webkit-scrollbar {
+  width: 6px;
+}
+
+.consensus-section__items::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.consensus-section__items::-webkit-scrollbar-thumb {
+  background-color: var(--border-color, #e5e7eb);
+  border-radius: 3px;
+}
+
+.consensus-section__items::-webkit-scrollbar-thumb:hover {
+  background-color: var(--text-tertiary, #9ca3af);
+}
+
+/* ============================================================================
+ * CONSENSUS PILL
+ * ============================================================================ */
+
+.consensus-item__pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0;
+  border-radius: 8px;
+  font-size: 13px;
+  cursor: default;
+  max-width: 100%;
+  overflow: hidden;
+}
+
+/* Cluster (medoid) style - consensus encoded via fill background */
+.consensus-item__pill--medoid {
+  border: 1px solid #ccc;
+}
+
+.consensus-item__pill--medoid:hover {
+  outline: 1px solid var(--selection-blue);
+}
+
+/* Outlier style - consensus encoded via fill background */
+.consensus-item__pill--outlier {
+  border: 1px solid #ccc;
+}
+
+.consensus-item__pill--outlier:hover {
+  outline: 1px solid var(--selection-blue);
+}
+
+/* Expanded pill - full-width with inline sub-phrases */
+.consensus-item__pill--expanded {
+  display: flex;
+  flex-direction: row;
+  width: 100%;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  overflow: hidden;
+  position: relative;
+}
+
+.consensus-item__pill--expanded::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--expanded-bg);
+  z-index: 0;
+}
+
+.consensus-item__expanded-content {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  padding: 3px;
+  flex: 1;
+  min-width: 0;
+  position: relative;
+  z-index: 1;
+}
+
+.consensus-tooltip__phrase--medroid {
+  font-weight: 600;
+}
+
+/* Override semi-transparent bg inside expanded pills so the green layer doesn't bleed through */
+.consensus-item__expanded-content .consensus-tooltip__phrase {
+  background-color: #fff;
+}
+
+
+/* Phrase text */
+.consensus-item__phrase {
+  color: var(--text-primary, #1f2937);
+  font-weight: 500;
+  padding: 0 6px;
+}
+
+/* Score tag - colored side indicator */
+.consensus-item__tag {
+  width: 12px;
+  align-self: stretch;
+  flex-shrink: 0;
+}
+
+/* Right tag - metric score (NR→WE scale) */
+.consensus-item__tag--right {
+  border-left: 1px solid #ccc;
+}
+
+/* Empty placeholder */
+.consensus-section__empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  font-size: 12px;
+  color: #9ca3af;
+  opacity: 0.6;
+  font-style: italic;
+}
+
+/* ============================================================================
+ * HOVER TOOLTIP (phrase content inside reusable Tooltip component)
+ * ============================================================================ */
+
+.consensus-tooltip__phrases {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.consensus-tooltip__phrase {
+  display: inline-flex;
+  align-items: center;
+  padding: 0px 6px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  background-color: rgba(107, 114, 128, 0.2);
+  border: 1px solid #ccc;
+  color: var(--text-primary, #1f2937);
+}
+
+/* Wider tooltip for consensus section */
+.consensus-section .tooltip {
+  max-width: 400px;
+}
+
+/* ============================================================================
+ * CONSENSUS LEGEND - Pill-shaped legend mirroring actual tag structure
+ * ============================================================================ */
+
+.consensus-legend {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.consensus-legend__side {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.consensus-legend__pill {
+  width: 32px;
+  height: 12px;
+  border: 1px solid #d1d5db;
+  flex-shrink: 0;
+}
+
+.consensus-legend__pill--fill {
+  border-radius: 5px 0px 0px 5px;
+}
+
+.consensus-legend__pill--right {
+  border-radius: 0px 5px 5px 0px;
+}
+
+/* Legend uses unified .legend-group, .legend-range from base.css */

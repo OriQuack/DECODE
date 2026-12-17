@@ -1,0 +1,323 @@
+/* ============================================================================
+ * FEATURE SPLIT PAIR VIEWER - Compact side-by-side activating examples
+ * ============================================================================ */
+
+.feature-split-pair-viewer {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding: 0;
+  background-color: #ffffff;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* ============================================================================
+ * HEADER TITLE - Top title bar
+ * ============================================================================ */
+
+.pair-viewer__header-title {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: row;
+  align-items: baseline;
+  gap: 12px;
+  padding: 2px 8px;
+  background: white;
+}
+
+.pair-viewer__title {
+  font-size: 22px;
+  font-weight: 500;
+  color: #374151;
+  margin: 0;
+}
+
+.pair-viewer__description {
+  font-size: 14px;
+  font-weight: 400;
+  color: #383838;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.pair-viewer__tag-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 6px;
+  border-radius: 3px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #000000;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+/* ============================================================================
+ * MAIN - Content area (sidebar removed, managed by parent FeatureSplitView)
+ * ============================================================================ */
+
+.pair-list__container::-webkit-scrollbar-thumb {
+  background: #6b7280;
+  border-radius: 5px;
+  border: 2px solid #e5e7eb;
+}
+
+.pair-list__container::-webkit-scrollbar-thumb:hover {
+  background: #374151;
+}
+
+/* ============================================================================
+ * MAIN CONTENT AREA - Right side with header and activations
+ * ============================================================================ */
+
+.pair-viewer__main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 4px;
+  min-width: 0;
+  overflow: hidden;
+}
+
+/* ============================================================================
+ * COMPACT HEADER - Single row with all controls
+ * ============================================================================ */
+
+.pair-viewer__header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+  background-color: transparent;
+  border: none;
+}
+
+/* ============================================================================
+ * LEGEND - Visual guide for activation token styling
+ * ============================================================================ */
+
+.pair-viewer__legend {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+  flex-shrink: 0;
+  font-size: 11px;
+  padding: 0 8px;
+}
+
+/* Legend items use unified .legend-item, .legend-label, .legend-sample* from base.css */
+
+/* ============================================================================
+ * PAIR INFO ELEMENTS
+ * ============================================================================ */
+
+.pair-info__feature {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.feature__label {
+  color: #6b7280;
+  font-weight: 500;
+}
+
+.feature__id {
+  font-size: 14px;
+  font-weight: 700;
+  color: #1f2937;
+  font-family: 'Consolas', 'Monaco', monospace;
+}
+
+
+.pair-info__separator {
+  font-size: 14px;
+  font-weight: 500;
+  color: #6b7280;
+}
+
+.pair-info__similarity {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+  margin-left: 10px;
+}
+
+.pair-info__separator {
+  color: #d1d5db;
+  font-weight: 300;
+  margin: 0 2px;
+}
+
+/* ============================================================================
+ * CONTENT AREA - Stacked activation panels (top and bottom)
+ * ============================================================================ */
+
+.pair-viewer__content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-height: 0;
+  overflow: hidden;
+  transition: opacity 0.2s ease;
+}
+
+/* Loading state - dim the content while sorting */
+.pair-viewer__content--loading {
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+/* ============================================================================
+ * ACTIVATION PANELS
+ * ============================================================================ */
+
+.activation-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  min-height: 0;
+  background-color: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 4px;
+  padding: 6px;
+  overflow: hidden;
+  flex: 1;  /* Allow panels to share space equally */
+}
+
+.activation-panel__header {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid #e5e7eb;
+  flex-shrink: 0;
+}
+
+.panel-header__label {
+  font-size: 11px;
+  font-weight: 500;
+  color: #6b7280;
+}
+
+.panel-header__id {
+  font-size: 13px;
+  font-weight: 700;
+  color: #1f2937;
+  font-family: 'Consolas', 'Monaco', monospace;
+  padding: 0px 4px;
+  border: 1px solid #d1d5db;
+  border-radius: 4px;
+  background-color: #f9fafb;
+  flex-shrink: 0;
+}
+
+/* Header content wrapper for ID + explanation */
+.panel-header__content {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  min-width: 0;  /* Allow flex child to shrink below content size */
+  overflow: hidden;
+}
+
+/* Explanation text - matches TableExplanation font style, truncates with ellipsis */
+.panel-header__explanation {
+  font-size: 14px;
+  font-weight: 400;
+  color: #1f2937;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  flex: 1;
+  min-width: 0;
+  cursor: default;
+  position: relative;
+}
+
+.activation-panel__examples {
+  overflow-y: auto;
+  overflow-x: hidden;
+  flex: 1;
+  min-height: 0;
+}
+
+/* Scrollbar for activating examples */
+.activation-panel__examples::-webkit-scrollbar {
+  width: 8px;
+}
+
+.activation-panel__examples::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 4px;
+}
+
+.activation-panel__examples::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 4px;
+}
+
+.activation-panel__examples::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
+
+.activation-panel__loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  color: #9ca3af;
+  font-style: italic;
+  height: 72px;  /* Match 4-quantile activation example height */
+}
+
+.activation-panel__missing {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  color: #9ca3af;
+  font-style: italic;
+  height: 72px;  /* Match 4-quantile activation example height */
+}
+
+/* Floating controls layout uses .floating-controls from base.css */
+
+/* ============================================================================
+ * EMPTY STATE
+ * ============================================================================ */
+
+.pair-viewer__empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  font-size: 11px;
+  color: #9ca3af;
+  font-style: italic;
+}
+
+.pair-viewer__empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  gap: 4px;
+  font-size: 15px;
+  color: #4b5563;
+}
+

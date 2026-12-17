@@ -1,0 +1,57 @@
+/* ConvergenceIndicator - Decision Flip Rate visualization */
+/* IEEE VIS-style: threshold bands + reference lines */
+
+.convergence-indicator {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+}
+
+/* Sparkline SVG */
+.convergence-indicator__sparkline {
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+}
+
+/* Placeholder state - matches histogram empty state styling */
+.convergence-indicator__placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+  padding: 12px;
+  border: 2px dashed #d1d5db;
+  border-radius: 4px;
+  box-sizing: border-box;
+}
+
+.convergence-indicator__placeholder-text {
+  font-size: 16px;
+  color: #000;
+  text-align: center;
+  line-height: 1.6;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.convergence-indicator__stage-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #ffffff;
+  background-color: var(--selection-blue);
+  border-radius: 50%;
+  margin-right: 0;
+  flex-shrink: 0;
+  vertical-align: middle;
+}

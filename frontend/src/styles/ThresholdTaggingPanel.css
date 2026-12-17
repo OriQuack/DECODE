@@ -1,0 +1,134 @@
+/* ============================================================================
+ * THRESHOLD TAGGING PANEL - Reusable bottom row for tagging workflows
+ * ============================================================================
+ * Layout: [Histogram] | [Flip Rate (top) + Batch Tagging (bottom)]
+ * Used by: FeatureSplitView, QualityView, and CauseView
+ * ============================================================================ */
+
+.threshold-tagging-panel {
+  display: flex;
+  flex-direction: row;
+  flex: 3;
+  min-height: 0;
+  gap: 8px;
+  overflow: visible;
+}
+
+/* ============================================================================
+ * HISTOGRAM SECTION - DecisionMarginHistogram only
+ * ============================================================================ */
+
+.threshold-tagging-panel__histogram-column {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  gap: 4px;
+}
+
+.threshold-tagging-panel__histogram-section {
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  gap: 0;
+  flex: 1;
+  min-height: 0;
+}
+
+/* ============================================================================
+ * RIGHT SECTION - Convergence indicator (top) + Batch Tagging (bottom)
+ * ============================================================================ */
+
+.threshold-tagging-panel__right-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex-shrink: 0;   /* Don't shrink - fit content */
+  min-height: 0;
+}
+
+/* ============================================================================
+ * INDICATOR SECTION - Convergence indicator at top of right section
+ * ============================================================================ */
+
+.threshold-tagging-panel__indicator-section {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 4;  /* 4:6 ratio with batch section */
+  min-height: 0;
+}
+
+.threshold-tagging-panel__indicator-section .subheader--with-value {
+  justify-content: space-between;
+}
+
+.threshold-tagging-panel__indicator-section .subheader__label {
+  margin-left: auto;
+}
+
+.threshold-tagging-panel__indicator-section .subheader__value {
+  text-decoration: none;
+}
+
+/* Make convergence indicator fill available space */
+.threshold-tagging-panel__indicator-section .convergence-indicator {
+  flex: 1;
+  min-height: 0;
+}
+
+/* ============================================================================
+ * BATCH SECTION - Container for batch tagging area
+ * ============================================================================ */
+
+.threshold-tagging-panel__batch-section {
+  display: flex;
+  flex-direction: column;
+  flex: 6;  /* 4:6 ratio with indicator section */
+  min-height: 0;
+}
+
+/* RadViz column: promoted to top-level in cause mode, full height */
+.threshold-tagging-panel__radviz-column {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  min-height: 0;
+  min-width: 0;
+  gap: 4px;
+}
+
+.threshold-tagging-panel__radviz-column .cause-radviz {
+  flex: 1;
+}
+
+/* Batch column: subheader + BatchTaggingPanel */
+.threshold-tagging-panel__batch-column {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 420px;
+  flex-shrink: 0;
+}
+
+/* Non-cause mode: batch-column is direct child of batch-section */
+.threshold-tagging-panel__batch-section > .threshold-tagging-panel__batch-column {
+  flex: 1;
+  min-height: 0;
+}
+
+/* Cause mode: batch-column is direct child of right-section */
+.threshold-tagging-panel__right-section > .threshold-tagging-panel__batch-column {
+  flex: 6;  /* 4:6 ratio with indicator section */
+  min-height: 0;
+}
+
+/* Cause mode: single-column layout for batch buttons */
+.threshold-tagging-panel__right-section > .threshold-tagging-panel__batch-column .batch-tagging__action-row {
+  grid-template-columns: 1fr;
+}
+
+/* Subheader uses shared .subheader class from base.css */
+.threshold-tagging-panel__batch-column .subheader {
+  padding: 0;
+}

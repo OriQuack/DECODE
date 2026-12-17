@@ -1,0 +1,46 @@
+.cross-metric-column {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-shrink: 0;
+  border-right: 1px solid #e5e7eb;
+  padding-right: 2px;
+}
+
+.cross-metric-consensus {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cross-metric-consensus svg {
+  display: block;
+}
+
+/* Gradient bar wrapper for baseline overlay */
+.cross-metric-consensus__gradient-bar-wrapper {
+  position: relative;
+  display: inline-block;
+  width: 60px;
+  height: 10px;
+}
+
+/* Continuous gradient bar for legends */
+.cross-metric-consensus__gradient-bar {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 0px;
+  border: 1px solid #d1d5db;
+}
+
+/* Red dashed baseline overlay on gradient bar — extends above/below */
+.cross-metric-consensus__gradient-bar-baseline {
+  position: absolute;
+  top: -2px;
+  left: 0;
+  width: 100%;
+  height: calc(100% + 4px);
+  pointer-events: none;
+}

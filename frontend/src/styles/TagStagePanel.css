@@ -1,0 +1,645 @@
+/* ============================================================================
+   TAG CATEGORY PANEL - Notebook Tab Style Layout
+   Stage tabs with inline tags: (Tab)(Tags) (Tab)(Tags) (Tab)(Tags)
+   ============================================================================ */
+
+.tag-category-panel {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  background: white;
+  position: relative;
+  overflow: visible;
+}
+
+/* ============================================================================
+   SVG FLOW OVERLAY
+   ============================================================================ */
+
+.tag-category-panel__flow-svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+  z-index: 11;
+}
+
+.tag-category-panel__flow-path {
+  fill: none;
+  stroke-width: 3;
+  opacity: 1;
+}
+
+/* Bottom border as pseudo-element (allows active tabs to cover it) */
+.tag-category-panel::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: #cbd5e1;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* ============================================================================
+   MAIN CONTENT - Stage tabs interspersed with tag tabs
+   ============================================================================ */
+
+.tag-category-panel__main-content {
+  flex: 1;
+  display: flex;
+  flex-direction: row;
+  align-items: flex-end;
+  gap: 4px;
+  padding: 0 4px;
+  padding-top: 4px;
+  background: white;
+  overflow-x: auto;
+  overflow-y: hidden;  /* Clip content that moves below panel border */
+  min-width: 0;
+}
+
+.stage-tab {
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  justify-content: space-between;
+  padding: 0px 4px 0px 10px;
+  flex: 1 1 0;
+  min-width: 0;
+  height: 76px;
+  background: #f1f5f9;
+  border: 2px solid #cbd5e1;
+  border-bottom: none;
+  border-radius: 8px 8px 0 0;
+  cursor: pointer;
+  transition: none;
+  font-family: inherit;
+  position: relative;
+  box-shadow: 0 -2px 8px rgba(0, 0, 0, 0);
+  outline: none;
+  gap: 20px;
+}
+
+/* Stage 1 gets more width for its longer description */
+/* Higher z-index so flow arrows extend over the next tab */
+.stage-tab:nth-child(1) {
+  flex: 1.1 1 0;
+  z-index: 2;
+}
+.stage-tab:nth-child(2) {
+  flex: 1 1 0;
+  z-index: 1;
+}
+.stage-tab:nth-child(3) {
+  flex: 0.9 1 0;
+}
+/* Keep flow arrows visible above the active next-stage tab */
+.stage-tab:has(+ .stage-tab--active) {
+  z-index: 11;
+}
+/* When tab 3 is active, tab 1's arrow must also be above tab 2 */
+.stage-tab:has(+ .stage-tab + .stage-tab--active) {
+  z-index: 12;
+}
+/* Prevent hover border changes for all non-active states */
+.stage-tab:not(.stage-tab--active):not(.stage-tab--completed):hover {
+  border-color: #cbd5e1;
+}
+.stage-tab--completed:hover {
+  border-color: #94a3b8;
+}
+
+.stage-tab:focus,
+.stage-tab:active,
+.stage-tab:focus-visible {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+/* Active State - Tab extends down to connect with content below */
+.stage-tab--active {
+  background: white;
+  border-color: var(--selection-blue);
+  box-shadow: 0 -2px 8px rgba(59, 130, 246, 0.2);
+  z-index: 10;
+}
+
+/* White overlay to cover panel border beneath active tab */
+.stage-tab--active::before {
+  content: '';
+  position: absolute;
+  left: 0px;
+  right: 0px;
+  bottom: -8px;  /* Extended to compensate for translateY(-4px) */
+  height: 8px;  /* Taller to ensure coverage */
+  background: white;
+  z-index: 2;  /* Above panel border */
+}
+
+/* Completed State - Neutral gray colors */
+.stage-tab--completed {
+  border-color: #94a3b8;
+  box-shadow: 0 -2px 8px rgba(0, 0, 0, 0);
+}
+
+/* Background highlight layer for completed stage (behind content) */
+.stage-tab--completed::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: #e2e8f0;
+  border-radius: 8px 8px 0 0;
+  z-index: -1;
+  transition: background 0.2s ease;
+  pointer-events: none;
+}
+
+/* Future State - Not yet clicked stages */
+.stage-tab--future {
+  /* Remove translateY to always show full content */
+  transition: transform 0.3s ease;
+}
+
+/* No-demo State - Suppress pointer cursor without visual change */
+.tag-category-panel--no-demo .stage-tab {
+  cursor: default;
+}
+
+/* Disabled State - When threshold preview is active */
+.stage-tab--disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* Stage info - left side with title and description */
+.stage-tab__info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 6px;
+  flex: 1;
+  min-width: 0;
+}
+
+/* Stage header - number + label */
+.stage-tab__header {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 6px;
+  min-width: 0;
+}
+
+/* Stage number badge */
+.stage-tab__number {
+  position: relative;
+  z-index: 12;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 3px;
+  border-radius: 50%;
+  background: white;
+  color: #7b7b7b;
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 1;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  flex-shrink: 0;
+}
+
+.stage-tab--active .stage-tab__number {
+  background: var(--selection-blue);
+  color: white;
+  box-shadow: 0 2px 6px rgba(59, 130, 246, 0.4);
+}
+
+.stage-tab--completed .stage-tab__number {
+  background: #64748b;
+  color: white;
+  font-size: 18px;
+  box-shadow: 0 2px 6px rgba(100, 116, 139, 0.4);
+}
+
+/* Stage label */
+.stage-tab__label {
+  font-weight: 500;
+  font-size: 20px;
+  color: #7b7b7b;
+  text-align: left;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.stage-tab--active .stage-tab__label {
+  color: #1e293b;
+  font-weight: 500;
+}
+
+.stage-tab--completed .stage-tab__label {
+  color: #1e293b;
+  font-weight: 500;
+}
+
+/* Stage instruction - description below title */
+.stage-tab__instruction {
+  font-size: 14px;
+  font-weight: 500;
+  color: #94a3b8;
+  line-height: 1.2;
+  white-space: pre-line;
+  padding-left: 30px;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-align: left;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.stage-tab--active .stage-tab__instruction {
+  color: #000000;
+  font-weight: 500;
+}
+
+.stage-tab--completed .stage-tab__instruction {
+  color: #000000;
+  font-weight: 500;
+}
+
+/* ============================================================================
+   INLINE STAGE TAGS - Tags inside each stage tab
+   ============================================================================ */
+
+.stage-tab__tags {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 3px;
+  flex-shrink: 0;
+}
+
+/* More spacing between badges for stages 1 and 2 (which have flow arrows) */
+.stage-tab:nth-child(1) .stage-tab__tags,
+.stage-tab:nth-child(2) .stage-tab__tags {
+  gap: 10px;
+}
+
+/* ============================================================================
+   STAGE TAG ROW - Flow annotation wrapper around badges
+   ============================================================================ */
+
+.stage-tag-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 6px;
+  position: relative;
+}
+
+/* Background arrow for tags that flow to next stage */
+/* Arrow body (rounded left corners) */
+.stage-tag-row--flow::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: -4px;
+  right: 2px;
+  height: 30px;
+  transform: translateY(-50%);
+  background: var(--selection-blue-light);
+  border-radius: 6px 0 0 6px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Arrow head (triangle) */
+.stage-tag-row--flow::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: -20px;
+  width: 24px;
+  height: 50px;
+  transform: translateY(-50%);
+  background: var(--selection-blue-light);
+  clip-path: polygon(0% 0%, 100% 50%, 0% 100%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.stage-tag-row__suffix {
+  position: relative;
+  z-index: 1;
+  font-size: 12px;
+  font-weight: 600;
+  color: #94a3b8;
+  width: 52px;
+  line-height: 1;
+  text-align: left;
+}
+
+/* Darker annotations for active/completed states */
+.stage-tab--active .stage-tag-row__suffix,
+.stage-tab--completed .stage-tag-row__suffix {
+  color: #1e293b;
+}
+
+/* ============================================================================
+   STAGE TAG BADGES - Compact pill badges
+   ============================================================================ */
+
+/* Badge container */
+.stage-tab__badges {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  margin-top: auto;
+  margin-bottom: auto;
+  flex-wrap: wrap;
+  width: 100%;
+  max-width: 320px;
+}
+
+/* Individual badge (pill style) */
+.stage-tag-badge {
+  position: relative;
+  z-index: 12;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 1px 1px;
+  flex-shrink: 1;
+  min-width: 0;
+  background: #f1f5f9; /* Fallback, will be overridden by inline style */
+  border: 1px solid #cbd5e1; /* Fallback, will be overridden by inline style */
+  border-radius: 4px;
+  font-size: 12px;
+  white-space: nowrap;
+  transition: filter 0.2s ease, transform 0.2s ease;
+  cursor: default;
+}
+
+/* Completed stage badges */
+.stage-tag-badge--completed {
+  opacity: 0.8;
+}
+
+/* Badge label */
+.stage-tag-badge__label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #000000;
+  line-height: 1.2;
+  text-transform: capitalize;
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Badge count (right side) */
+.stage-tag-badge__count {
+  font-size: 14px;
+  font-weight: 700;
+  font-family: 'SF Mono', Monaco, 'Cascadia Code', 'Roboto Mono', Consolas, 'Courier New', monospace;
+  color: #0f172a;
+  line-height: 1.2;
+  min-width: 18px;
+  text-align: center;
+  flex-shrink: 0;
+  background: #ffffff;
+  padding: 0px 1px 0px 1px;
+  border-radius: 2px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+/* ============================================================================
+   RESPONSIVE ADJUSTMENTS
+   ============================================================================ */
+
+@media (max-width: 1200px) {
+  .stage-tab {
+    max-width: 200px;
+    min-height: 60px;
+    padding: 6px 8px;
+    gap: 3px;
+  }
+
+  .stage-tab__label {
+    font-size: 14px;
+  }
+
+  .stage-tab__instruction {
+    font-size: 11px;
+    white-space: normal;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    flex: 1;
+  }
+
+  .stage-tab__number {
+    min-width: 24px;
+    height: 24px;
+    font-size: 14px;
+  }
+
+  .stage-tab--completed .stage-tab__number {
+    font-size: 16px;
+  }
+
+  .stage-tab__badges {
+    gap: 3px;
+    max-width: 100%;
+  }
+
+  .stage-tag-badge {
+    padding: 4px 8px;
+    gap: 4px;
+    flex: 1 1 calc(50% - 1.5px);
+  }
+
+  .stage-tag-badge__label {
+    font-size: 11px;
+  }
+
+  .stage-tag-badge__count {
+    font-size: 11px;
+    min-width: 16px;
+    padding: 0px 5px 0px 3px;
+  }
+
+}
+
+@media (max-width: 1000px) {
+  .stage-tab {
+    max-width: 160px;
+    min-height: 60px;
+    padding: 5px 6px;
+  }
+
+  .stage-tab__label {
+    font-size: 12px;
+  }
+
+  .stage-tab__instruction {
+    font-size: 10px;
+    white-space: normal;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    flex: 1;
+  }
+
+  .stage-tab__number {
+    min-width: 22px;
+    height: 22px;
+    font-size: 13px;
+  }
+
+  .stage-tab--completed .stage-tab__number {
+    font-size: 15px;
+  }
+
+  .stage-tab__badges {
+    gap: 3px;
+    max-width: 100%;
+  }
+
+  .stage-tag-badge {
+    padding: 3px 6px;
+    gap: 3px;
+    flex: 1 1 calc(50% - 1.5px);
+  }
+
+  .stage-tag-badge__label {
+    font-size: 10px;
+  }
+
+  .stage-tag-badge__count {
+    font-size: 10px;
+    min-width: 14px;
+    padding: 0px 4px 0px 2px;
+  }
+
+}
+
+/* ============================================================================
+   SCROLLBAR STYLING
+   ============================================================================ */
+
+.tag-category-panel__main-content::-webkit-scrollbar {
+  height: 6px;
+}
+
+.tag-category-panel__main-content::-webkit-scrollbar-track {
+  background: white;
+  border-radius: 3px;
+}
+
+.tag-category-panel__main-content::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 3px;
+}
+
+.tag-category-panel__main-content::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* ============================================================================
+   HELP BUTTON AND POPUP
+   ============================================================================ */
+
+.tag-category-panel__help-button {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  color: #64748b;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  transition: all 0.15s ease;
+}
+
+.tag-category-panel__help-button:hover {
+  background: #e2e8f0;
+  border-color: #94a3b8;
+  color: #475569;
+}
+
+.tag-category-panel__help-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.tag-category-panel__help-popup {
+  position: relative;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  padding: 24px;
+  width: 650px;
+  height: 250px;
+}
+
+.tag-category-panel__help-close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 24px;
+  height: 24px;
+  border: none;
+  background: transparent;
+  color: #64748b;
+  font-size: 20px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  transition: all 0.15s ease;
+}
+
+.tag-category-panel__help-close:hover {
+  background: #f1f5f9;
+  color: #334155;
+}

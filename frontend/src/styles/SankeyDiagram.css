@@ -1,0 +1,206 @@
+/* ============================================================================
+   SANKEY DIAGRAM - Component-Specific Styles
+   ============================================================================ */
+
+/* CSS Variables */
+:root {
+  --sankey-animation-duration: 500ms;
+  --sankey-animation-easing: cubic-bezier(0.4, 0.0, 0.2, 1);
+  --sankey-button-radius: 12px;
+  --sankey-button-offset: 15px;
+  --sankey-modal-overlay: rgba(0, 0, 0, 0.5);
+  --sankey-button-add: var(--selection-blue);
+  --sankey-button-remove: #ef4444;
+}
+
+/* ============================================================================
+ * Main Container
+ * ============================================================================
+ * Consistent styling with FeatureSplitPairViewer and other major components:
+ * - Border: 1px solid #e5e7eb (professional, subtle border)
+ * - Background: white
+ * - Overflow: hidden (clean edges)
+ * - Parent container (.sankey-view__sankey-left) provides 6px padding
+ * ============================================================================ */
+.sankey-diagram {
+  width: 100%;
+  height: 100%;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  /* border: 1px solid #e5e7eb; */
+  background-color: #ffffff;
+  overflow: hidden;
+}
+
+/* Sankey-specific: left padding for header to align with histogram */
+.sankey-diagram .view-header {
+  padding-left: 10px;
+}
+
+.sankey-diagram__container {
+  position: relative;
+  background: white;
+  overflow: hidden;
+  flex: 1;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+}
+
+/* ============================================================================
+   SVG LAYER SYSTEM - Background (links) and Foreground (nodes)
+   Flow overlay (z-index: 100) renders between these layers
+   ============================================================================ */
+.sankey-diagram__svg {
+  display: block;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* Background layer: Links only (below flow overlay z-index: 100) */
+.sankey-diagram__svg--background {
+  z-index: 1;
+}
+
+/* Foreground layer: Nodes, histograms, labels (above flow overlay z-index: 100) */
+.sankey-diagram__svg--foreground {
+  z-index: 150;
+  pointer-events: none;  /* Allow clicks through to links below */
+}
+
+/* Restore pointer events for interactive elements in foreground */
+.sankey-diagram__svg--foreground .sankey-diagram__nodes {
+  pointer-events: auto;
+}
+
+.sankey-diagram__svg--foreground .sankey-diagram__node-labels {
+  pointer-events: none;  /* Labels don't need interaction */
+}
+
+.sankey-diagram__svg--foreground .sankey-threshold-sliders-group {
+  pointer-events: auto;  /* Threshold handles need drag interaction */
+}
+
+/* Empty State */
+.sankey-diagram__empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 4rem 2rem;
+  text-align: center;
+  color: #6b7280;
+}
+
+.sankey-diagram__empty-icon {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+}
+
+.sankey-diagram__empty-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  color: #374151;
+}
+
+.sankey-diagram__empty-description {
+  font-size: 0.875rem;
+}
+
+/* Error Message */
+.sankey-error {
+  color: red;
+  padding: 8px;
+  margin: 8px 0;
+}
+
+/* Metric Overlay Panel */
+.sankey-metric-overlay {
+  pointer-events: all;
+}
+
+.sankey-metric-overlay__item {
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.sankey-metric-overlay__item:hover rect {
+  fill: #eff6ff;
+}
+
+/* ============================================================================
+   SANKEY ANIMATIONS - Smooth Transitions for Stage Changes
+   ============================================================================ */
+
+/* Nodes - Smooth position, size, and opacity transitions */
+.sankey-diagram__nodes rect {
+  transition: x var(--sankey-animation-duration) var(--sankey-animation-easing),
+              y var(--sankey-animation-duration) var(--sankey-animation-easing),
+              width var(--sankey-animation-duration) var(--sankey-animation-easing),
+              height var(--sankey-animation-duration) var(--sankey-animation-easing),
+              opacity var(--sankey-animation-duration) var(--sankey-animation-easing),
+              fill var(--sankey-animation-duration) var(--sankey-animation-easing);
+}
+
+/* Links - Smooth path and opacity transitions */
+.sankey-diagram__links path {
+  transition: d var(--sankey-animation-duration) var(--sankey-animation-easing),
+              opacity var(--sankey-animation-duration) var(--sankey-animation-easing),
+              stroke var(--sankey-animation-duration) var(--sankey-animation-easing),
+              stroke-width var(--sankey-animation-duration) var(--sankey-animation-easing);
+}
+
+/* Node Labels - Smooth position transitions */
+.sankey-diagram__node-labels text {
+  transition: x var(--sankey-animation-duration) var(--sankey-animation-easing),
+              y var(--sankey-animation-duration) var(--sankey-animation-easing),
+              opacity var(--sankey-animation-duration) var(--sankey-animation-easing),
+              font-weight var(--sankey-animation-duration) var(--sankey-animation-easing);
+}
+
+/* Threshold Sliders - Smooth transitions */
+.sankey-threshold-sliders-group {
+  transition: opacity var(--sankey-animation-duration) var(--sankey-animation-easing);
+}
+
+/* Vertical Bar Nodes - Smooth transitions */
+.sankey-vertical-bar-node rect {
+  transition: x var(--sankey-animation-duration) var(--sankey-animation-easing),
+              y var(--sankey-animation-duration) var(--sankey-animation-easing),
+              width var(--sankey-animation-duration) var(--sankey-animation-easing),
+              height var(--sankey-animation-duration) var(--sankey-animation-easing),
+              opacity var(--sankey-animation-duration) var(--sankey-animation-easing),
+              fill var(--sankey-animation-duration) var(--sankey-animation-easing);
+}
+
+/* Link Styles */
+.sankey-link__path {
+  cursor: pointer;
+}
+
+.sankey-link__path--default {
+  cursor: default;
+}
+
+.sankey-stage-label {
+  pointer-events: none;
+  user-select: none;
+}
+
+/* ============================================================================
+   NODE SELECTION STYLES (Direction 2 Implementation)
+   ============================================================================ */
+
+/* Selected vertical bar nodes - no additional styling needed */
+/* Note: Selection is indicated by the blue border rectangle in SankeyDiagram.tsx */
+/* Individual rects keep their hierarchical colors without blue override */
+
+/* Hovered vertical bar nodes */
+.sankey-vertical-bar-node--hovered .sankey-vertical-bar-rect {
+  opacity: 0.9;
+}

@@ -1,0 +1,232 @@
+/* ============================================================================
+   HEADER - DECODE Branding and SAE Model Information
+   ============================================================================ */
+
+.header {
+  flex-shrink: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0px 10px;
+  background: white;
+  border-bottom: 2px solid #e5e7eb;
+  gap: 1rem;
+}
+
+/* ============================================================================
+   BRANDING SECTION - Logo and Title
+   ============================================================================ */
+
+.header__branding {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.header__logo {
+  height: 28px;
+  width: auto;
+  flex-shrink: 0;
+}
+
+.header__title {
+  font-size: 26px;
+  font-weight: 600;
+  color: #1f2937;
+  margin: 0;
+}
+
+/* ============================================================================
+   BADGE CONTAINER - Horizontal Layout
+   ============================================================================ */
+
+.header__badges {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 1;
+  min-width: 0;
+}
+
+/* ============================================================================
+   SAE MODEL INFO SECTION - Professional Pill-Style Display
+   ============================================================================ */
+
+.header__sae-info {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  padding: 0px 6px;
+  background: #f1f5f9;
+  border-radius: 20px;
+  line-height: 1.4;
+  flex-shrink: 1;
+  min-width: 0;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.06);
+}
+
+.header__sae-label {
+  font-weight: 500;
+  color: #334155;
+  font-size: 16px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  flex-shrink: 0;
+}
+
+.header__sae-value {
+  font-weight: 700;
+  color: #0f172a;
+  font-size: 14px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  letter-spacing: -0.01em;
+}
+
+.header__sae-separator {
+  width: 3px;
+  height: 3px;
+  background: #cbd5e1;
+  border-radius: 50%;
+  flex-shrink: 0;
+  margin: 0 2px;
+}
+
+/* ============================================================================
+   DEMO TOGGLE
+   ============================================================================ */
+
+.header__demo-toggle {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  opacity: 0;
+  transition: opacity 0.2s;
+  padding: 4px 8px;
+}
+
+.header__demo-toggle:hover {
+  opacity: 1;
+}
+
+.demo-toggle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.demo-toggle__input {
+  display: none;
+}
+
+.demo-toggle__slider {
+  width: 32px;
+  height: 18px;
+  background: #cbd5e1;
+  border-radius: 9px;
+  position: relative;
+  transition: background 0.2s;
+}
+
+.demo-toggle__slider::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 14px;
+  height: 14px;
+  background: white;
+  border-radius: 50%;
+  transition: transform 0.2s;
+}
+
+.demo-toggle__input:checked + .demo-toggle__slider {
+  background: #3b82f6;
+}
+
+.demo-toggle__input:checked + .demo-toggle__slider::after {
+  transform: translateX(14px);
+}
+
+.demo-toggle__label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #475569;
+  letter-spacing: 0.3px;
+}
+
+/* ============================================================================
+   RESPONSIVE ADJUSTMENTS
+   ============================================================================ */
+
+@media (max-width: 1200px) {
+  .header {
+    padding: 0.25rem 0.75rem;
+    gap: 0.75rem;
+  }
+
+  .header__sae-info {
+    padding: 5px 14px;
+    gap: 8px;
+  }
+
+  .header__sae-label {
+    font-size: 9.5px;
+    letter-spacing: 0.4px;
+  }
+
+  .header__sae-value {
+    font-size: 11px;
+  }
+
+  .header__sae-separator {
+    width: 2.5px;
+    height: 2.5px;
+  }
+}
+
+@media (max-width: 1000px) {
+  .header {
+    gap: 0.5rem;
+  }
+
+  .header__branding {
+    gap: 0.25rem;
+  }
+
+  .header__logo {
+    height: 18px;
+  }
+
+  .header__title {
+    font-size: 1rem;
+  }
+
+  .header__sae-info {
+    padding: 4px 12px;
+    gap: 6px;
+  }
+
+  .header__sae-label {
+    font-size: 8.5px;
+    letter-spacing: 0.3px;
+  }
+
+  .header__sae-value {
+    font-size: 10px;
+  }
+
+  .header__sae-separator {
+    width: 2px;
+    height: 2px;
+  }
+}

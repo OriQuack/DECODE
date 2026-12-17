@@ -1,0 +1,213 @@
+/* ============================================================================
+ * BATCH TAGGING PANEL
+ * Reusable batch tagging UI with category-specific and bulk tagging buttons
+ * ============================================================================ */
+
+/* ============================================================================
+ * SWATCH LEGEND - Color key for batch tagging categories
+ * ============================================================================ */
+
+.batch-tagging__swatch-legend {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  column-gap: 4px;
+  align-items: flex-start;
+}
+
+.batch-tagging__swatch-legend-item {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 4px;
+}
+
+.batch-tagging__swatch-legend-label {
+  font-size: 11px;
+  font-weight: 500;
+  color: #374151;
+}
+
+/* ============================================================================
+ * SWATCH STYLES - Unified 10x10 swatches for legends and buttons
+ * ============================================================================ */
+
+/* Filled swatch - solid color (result state) */
+.action-button__legend-swatch {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 1px;
+  flex-shrink: 0;
+}
+
+/* Striped swatch - diagonal stripes (preview/current state) */
+.action-button__legend-swatch--striped {
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--unsure-gray),
+    var(--unsure-gray) 2px,
+    var(--swatch-color) 2px,
+    var(--swatch-color) 4px
+  );
+  border: 1px solid var(--swatch-color);
+}
+
+/* ============================================================================
+ * ACTION SECTION - Container for action buttons
+ * ============================================================================ */
+
+.batch-tagging__action-section {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+  min-height: 0;
+}
+
+.batch-tagging__action-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-auto-rows: 1fr;
+  gap: 8px;
+  flex: 1;
+  min-height: 0;
+}
+
+/* Last button alone on its row spans full width */
+.batch-tagging__action-row > .batch-tagging__button:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
+/* Hide empty action rows (no visible buttons) */
+.batch-tagging__action-row:empty {
+  display: none;
+}
+
+/* ============================================================================
+ * SEPARATOR - Divider between iterative and fallback button groups
+ * ============================================================================ */
+
+.batch-tagging__separator {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 2px 0;
+  flex-shrink: 0;
+}
+
+.batch-tagging__separator::before,
+.batch-tagging__separator::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background-color: #d1d5db;
+}
+
+.batch-tagging__separator-label {
+  font-size: 11px;
+  font-weight: 500;
+  color: #6b7280;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* ============================================================================
+ * BUTTON - Unified button with content and legend inside
+ * ============================================================================ */
+
+.batch-tagging__button {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  min-height: 40px;
+  padding: 2px 6px;
+  background: #ffffff;
+  outline: 1px solid #d1d5db;
+  outline-offset: 1px;
+  border-radius: 6px;
+  cursor: pointer;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.06);
+  transition: background 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+}
+
+.batch-tagging__button:hover:not(:disabled) {
+  background: #eef0f3;
+  border-color: #d1d5db;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.batch-tagging__button:active:not(:disabled) {
+  box-shadow: inset 0 2px 3px rgba(0, 0, 0, 0.1);
+}
+
+.batch-tagging__button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Button content row (icon + text) */
+.batch-tagging__button-content {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  align-content: center;
+  justify-content: flex-start;
+  flex: 1;
+  gap: 8px;
+}
+
+.batch-tagging__button-icon {
+  flex-shrink: 0;
+  width: 24px;
+  height: 20px;
+}
+
+.batch-tagging__button-text {
+  flex: 1;
+  font-size: 13px;
+  font-weight: 600;
+  color: #374151;
+  text-align: left;
+  line-height: 1.3;
+}
+
+/* Button legend row (swatches + counts) */
+.batch-tagging__button-legend {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  margin-top: auto;
+  padding-top: 2px;
+  font-size: 10px;
+  color: #6b7280;
+  min-height: 14px;
+}
+
+/* Legend item (swatch + count) */
+.batch-tagging__legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 1px;
+}
+
+.batch-tagging__legend-count {
+  font-size: 11px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  min-width: 12px;
+  text-align: center;
+}
+
+.batch-tagging__legend-arrow {
+  color: #9ca3af;
+  font-size: 9px;
+  margin: 0 1px;
+}
+
+.batch-tagging__legend-empty {
+  color: transparent;
+}

@@ -1,0 +1,293 @@
+/* ============================================================================
+   SELECTION STATE BAR
+   Color values defined in: frontend/src/lib/constants.ts -> SELECTION_CATEGORY_COLORS
+   ============================================================================ */
+
+.selection-state-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  overflow: visible;
+}
+
+/* Header - Labeling status display, right-aligned to bar's right edge */
+.selection-state-bar__header {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  align-self: flex-end;
+  flex-shrink: 0;
+  margin-bottom: 12px;
+}
+
+.selection-state-bar__total {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 1px;
+  white-space: nowrap;
+}
+
+.selection-state-bar__total-primary {
+  font-size: 12px;
+  font-weight: 600;
+  color: #111827;
+  text-align: center;
+  line-height: 1.3;
+}
+
+.selection-state-bar__total-secondary {
+  font-size: 10px;
+  font-weight: 500;
+  color: #9ca3af;
+  text-align: center;
+  line-height: 1.2;
+  margin-bottom: 2px;
+}
+
+/* ============================================================================
+   LEFT-SIDE LABELS - Sankey-style labels positioned to left of segments
+   ============================================================================ */
+
+/* Label positioned absolutely to the left of segment */
+.selection-state-bar__left-label {
+  position: absolute;
+  right: 100%;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  padding-right: 6px;
+  pointer-events: none;
+  z-index: 150; /* Above SankeyToSelectionFlowOverlay (z-index: 100) */
+}
+
+/* Sankey-style label text - black with white stroke border */
+.selection-state-bar__label-name,
+.selection-state-bar__label-count {
+  font-weight: 600;
+  color: #000000;
+  -webkit-text-stroke: 3px #ffffff;
+  paint-order: stroke fill;
+  white-space: nowrap;
+  line-height: 1.2;
+}
+
+.selection-state-bar__label-name {
+  font-size: 14px;
+  display: flex;
+  flex-direction: column;
+}
+
+.selection-state-bar__label-auto {
+  font-size: 11px;
+  font-weight: 500;
+  opacity: 0.8;
+  align-self: flex-end;
+}
+
+.selection-state-bar__label-count {
+  font-size: 12px;
+}
+
+/* Main Bar */
+.selection-state-bar__bar {
+  display: flex;
+  overflow: visible;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  position: relative;
+  z-index: 150; /* Above SankeyToSelectionFlowOverlay (z-index: 100) */
+}
+
+.selection-state-bar__segment {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-right: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.selection-state-bar__segment:last-child {
+  border-right: none;
+}
+
+/* Empty segments (placeholder for categories with 0 items) */
+.selection-state-bar__segment--empty {
+  flex-shrink: 0;
+  border-right: none;
+}
+
+.selection-state-bar__left-label--empty .selection-state-bar__label-name,
+.selection-state-bar__left-label--empty .selection-state-bar__label-count {
+  opacity: 0.5;
+  font-weight: 500;
+}
+
+/* Interactive segments (with click handler) */
+.selection-state-bar__segment--interactive {
+  cursor: pointer;
+  transition: box-shadow 0.15s ease, filter 0.15s ease;
+}
+
+.selection-state-bar__segment--interactive:hover {
+  filter: brightness(0.92);
+  z-index: 1;
+  box-shadow: inset 0 0 0 2px rgba(0, 0, 0, 0.15), 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.selection-state-bar__segment--interactive:active {
+  filter: brightness(0.88);
+}
+
+/* Segment Labels - same white stroke border as left-side labels */
+.selection-state-bar__segment-label {
+  font-size: 13px;
+  font-weight: 700;
+  color: #000000;
+  -webkit-text-stroke: 3px #ffffff;
+  paint-order: stroke fill;
+  white-space: nowrap;
+  user-select: none;
+  position: relative;
+  z-index: 2;
+  pointer-events: none;
+  letter-spacing: 0.02em;
+}
+
+/* Category-Specific Colors (set inline based on mode, fallback for unsure) */
+.selection-state-bar__segment--unsure {
+  background-color: var(--unsure-gray);
+}
+
+/* ============================================================================
+   PREVIEW OVERLAY - Stripe pattern for preview state
+   ============================================================================ */
+
+.selection-state-bar__preview-overlay {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.selection-state-bar__preview-overlay svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Leaving items - white stripes to indicate items being removed */
+.selection-state-bar__preview-overlay--leaving {
+  opacity: 0.9;
+}
+
+/* ============================================================================
+   LEGEND - Category labels and counts below bar
+   ============================================================================ */
+
+/* Legend */
+.selection-state-bar__legend {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  padding: 2px 0;
+}
+
+.selection-state-bar__legend-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+}
+
+.selection-state-bar__legend-color {
+  width: 12px;
+  height: 12px;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+.selection-state-bar__legend-label {
+  font-weight: 500;
+  color: #374151;
+}
+
+.selection-state-bar__legend-count {
+  color: #6b7280;
+}
+
+.selection-state-bar__legend-preview {
+  font-weight: 600;
+  color: var(--selection-blue); /* Blue to indicate preview/change */
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .selection-state-bar__legend {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .selection-state-bar__legend-item {
+    flex: 0 0 auto;
+  }
+}
+
+/* Click feedback ripple effect */
+@keyframes clickRipple {
+  0% {
+    box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.6);
+  }
+  100% {
+    box-shadow: 0 0 0 10px rgba(255, 255, 255, 0);
+  }
+}
+
+.selection-state-bar__segment--interactive:active::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  animation: clickRipple 0.6s ease-out;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+/* ============================================================================
+   CAUSE LABELS - Collision-avoided labels for Stage 3 cause segments
+   ============================================================================ */
+
+/* Container positioned to the left of the bar */
+.selection-state-bar__cause-labels {
+  position: absolute;
+  right: 100%;
+  top: 0;
+  height: 100%;
+  pointer-events: none;
+  z-index: 150;
+}
+
+/* Individual label at computed position */
+.selection-state-bar__cause-label {
+  position: absolute;
+  right: 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  pointer-events: none;
+}
+
+/* ============================================================================
+   TOOLTIP - Preview change highlight (used with Tooltip component)
+   ============================================================================ */
+
+.selection-state-bar__tooltip-preview {
+  font-weight: 600;
+  color: var(--selection-blue); /* Blue to indicate preview/change */
+}

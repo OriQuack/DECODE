@@ -1,0 +1,346 @@
+/* ============================================================================
+ * ACTIVATION EXAMPLE COMPONENT - Token Highlighting Display
+ * ============================================================================ */
+
+.activation-example {
+  position: relative;  /* Positioning context for absolute popover */
+  width: 100%;  /* Fill entire table cell */
+  font-family: 'Consolas', 'Monaco', 'Courier New', monospace;  /* Monospace font for predictable character widths */
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  cursor: pointer;
+  height: 58px;  /* Default: 3 quantiles × 18px + 2 gaps × 2px */
+  min-height: 58px;
+  max-height: 58px;
+  overflow: hidden;  /* Clip preview content to container */
+  z-index: 1;  /* Create stacking context */
+}
+
+/* Flexible height variants based on number of quantiles */
+.activation-example--quantiles-1 {
+  height: 18px;
+  min-height: 18px;
+  max-height: 18px;
+}
+
+.activation-example--quantiles-2 {
+  height: 38px;
+  min-height: 38px;
+  max-height: 38px;
+}
+
+.activation-example--quantiles-3 {
+  height: 58px;
+  min-height: 58px;
+  max-height: 58px;
+}
+
+.activation-example--quantiles-4 {
+  height: 78px;
+  min-height: 78px;
+  max-height: 78px;
+}
+
+/* Custom height for 6 examples (e.g., [2,2,1,1] pattern) */
+.activation-example--rows-6 {
+  height: 118px;
+  min-height: 118px;
+  max-height: 118px;
+}
+
+/* Custom height for 8 examples (e.g., [2,2,2,2] pattern) */
+.activation-example--rows-8 {
+  height: 158px;
+  min-height: 158px;
+  max-height: 158px;
+}
+
+/* Elevate z-index when hovered to ensure popover appears above adjacent cells */
+.activation-example:hover {
+  z-index: 9998;
+}
+
+/* When popover is present, elevate even higher to prevent other rows from rendering over it */
+.activation-example:has(.activation-example__popover) {
+  z-index: 10000;
+}
+
+/* ============================================================================
+ * QUANTILE DISPLAY (3 quantiles, character-based truncation)
+ * ============================================================================ */
+
+.activation-example__quantile {
+  display: flex;
+  width: 100%;
+  height: 18px;
+  min-height: 18px;
+  max-height: 18px;
+  align-items: center;
+  border-radius: 2px;
+  background: transparent;
+  transition: box-shadow 0.2s ease;
+  white-space: nowrap;
+}
+
+.activation-example:hover .activation-example__quantile {
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Disable hover effects when no-hover class is present */
+.activation-example--no-hover {
+  cursor: default;
+  overflow: visible;
+}
+
+.activation-example--no-hover:hover .activation-example__quantile {
+  box-shadow: none;
+}
+
+/* ============================================================================
+ * TOKEN HIGHLIGHTING
+ * ============================================================================ */
+
+.activation-token {
+  border-radius: 2px;
+  white-space: pre;
+  display: inline-flex;
+  align-items: center;
+  min-height: 13px;
+  line-height: 1;
+  vertical-align: middle;
+}
+
+/* Activation highlight (orange intensity based on activation value) */
+.activation-token--activated {
+  position: relative;
+  border-radius: 2px;
+}
+
+/* Extend activation background beyond token bounds */
+.activation-token--activated::before {
+  content: '';
+  position: absolute;
+  top: -2px;
+  bottom: -2px;
+  left: -2px;
+  right: -2px;
+  background-color: var(--activation-color);
+  border-radius: 2px;
+  z-index: -1;
+}
+
+/* Consecutive highlighted tokens: suppress inner extensions to prevent overlap */
+.activation-token--activated:has(+ .activation-token--activated)::before {
+  right: 0;
+}
+.activation-token--activated + .activation-token--activated::before {
+  left: 0;
+}
+
+/* Pattern indicator (lexical patterns: char or word n-grams) */
+/* Word-level: Solid blue border for tokens with n-gram position data */
+.activation-token--ngram {
+  box-shadow: inset 0 0 0 1.5px var(--selection-blue);
+}
+
+/* Character-level: Inline highlight for specific character substring within token */
+/* Use regular border (not box-shadow) since inline elements inside flex containers */
+/* don't reliably render inset box-shadows due to lack of explicit box dimensions */
+.activation-token__ngram-char {
+  border: 2px solid var(--selection-blue);
+}
+
+/* Syntax/context highlight: border via ::after to avoid overflow:hidden clipping */
+.activation-token--syntax-highlight,
+.activation-token--context-highlight {
+  position: relative;
+  z-index: 1;
+}
+
+.activation-token--syntax-highlight::after,
+.activation-token--context-highlight::after {
+  content: '';
+  position: absolute;
+  top: -2.2px;
+  bottom: -2.2px;
+  left: -0.2px;
+  right: -0.2px;
+  border-radius: 2px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.activation-token--syntax-highlight::after {
+  border: 1.5px solid #af7aa1;
+  outline: 0.5px solid black;
+}
+
+.activation-token--context-highlight::after {
+  border: 1.5px solid #edc949;
+  outline: 1px solid black;
+}
+
+/* Continuous span: suppress outline, use box-shadow for black lines (1px matching context outline) */
+.activation-token--span-start.activation-token--context-highlight::after {
+  right: 0;
+  border-right: none;
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+  outline: none;
+  box-shadow:
+    0 -1px 0 0 black,
+    0 1px 0 0 black,
+    -1px 0 0 0 black;
+}
+
+.activation-token--span-mid.activation-token--context-highlight::after {
+  left: 0;
+  right: 0;
+  border-left: none;
+  border-right: none;
+  border-radius: 0;
+  outline: none;
+  box-shadow:
+    0 -1px 0 0 black,
+    0 1px 0 0 black;
+}
+
+.activation-token--span-end.activation-token--context-highlight::after {
+  left: 0;
+  border-left: none;
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+  outline: none;
+  box-shadow:
+    0 -1px 0 0 black,
+    0 1px 0 0 black,
+    1px 0 0 0 black;
+}
+
+/* Inter-feature (shared) pattern highlighting (when hovering/clicking decoder similarity badges) */
+/* Uses dotted blue border to differentiate from solid intra-feature blue border */
+/* Can coexist with confidence-based n-gram classes for dual highlighting */
+.activation-token--interfeature {
+  border: 2px solid var(--selection-blue);
+}
+
+/* Hover grouping: bold tokens sharing the same highlight component */
+.activation-token--hover-group {
+  font-weight: bold;
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 1px;
+}
+
+/* Newline token styling */
+.activation-token--newline {
+  position: relative;
+}
+
+/* Newline symbol - visible by default */
+.newline-symbol {
+  display: inline-block;
+  color: #9ca3af;
+  font-weight: 600;
+  user-select: none;
+  line-height: 1;
+  min-height: 13px;
+}
+
+
+.activation-example__ellipsis {
+  color: var(--unsure-gray);
+  margin-left: 2px;
+}
+
+/* ============================================================================
+ * HOVER POPOVER (All 8 examples, 2 per quantile)
+ * ============================================================================ */
+
+.activation-example__popover {
+  position: fixed;  /* Use fixed positioning to escape overflow: hidden parents */
+  background: white;
+  border: 1px solid #000000;
+  border-radius: 6px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  z-index: 9999;  /* Very high z-index to ensure overlay appears above all table cells */
+  padding: 4px;
+  pointer-events: none;  /* Mouse events pass through to allow hover loss on row change */
+  overflow: visible;  /* Show all content */
+  box-sizing: border-box;  /* Include padding in width calculation */
+}
+
+.activation-example__popover-header {
+  font-size: 12px;
+  font-weight: 600;
+  color: #374151;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.activation-example__popover-content {
+  width: 100%;
+  line-height: 1.6;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Quantile group container */
+.activation-example__popover-quantile-group {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Quantile label */
+.activation-example__popover-quantile-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: #6b7280;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Individual example row */
+.activation-example__popover-row {
+  width: 100%;
+  display: flex;
+  gap: 0;
+  flex-wrap: wrap;
+  align-items: center;
+  line-height: 1.6;
+  padding-bottom: 1px;
+  margin-bottom: 1px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+/* Allow tokens in popover to wrap */
+.activation-example__popover-row .activation-token {
+  white-space: pre-wrap;
+}
+
+/* Remove border from last row in popover */
+.activation-example__popover-quantile-group:last-child .activation-example__popover-row:last-child {
+  border-bottom: none;
+}
+
+/* ============================================================================
+ * EMPTY STATE (features with 0 activations)
+ * ============================================================================ */
+
+.activation-example--empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-secondary);
+  font-style: italic;
+  min-height: 54px;
+  height: 54px;
+}
+
+.activation-example__empty-text {
+  opacity: 0.6;
+}
